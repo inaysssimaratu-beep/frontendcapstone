@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "MAT001",
+    "level": 1,
+    "title": "Nouns",
+    "competencyId": "CMP001",
+    "topic": "Parts of Speech",
+    "introduction": "Mengenali orang, tempat, benda, dan ide.",
+    "keyPoints": [
+      "Noun menamai orang, tempat, benda, atau gagasan.",
+      "Noun bisa menjadi subject, object, atau complement.",
+      "Noun sering didahului article, determiner, atau adjective."
+    ],
+    "examples": [
+      "`The researcher published a report.`",
+      "`The university announced a new scholarship.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`She has great curious.`",
+        "correct": "`She has great curiosity.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Nouns**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT002",
+    "level": 1,
+    "title": "Pronouns",
+    "competencyId": "CMP002",
+    "topic": "Parts of Speech",
+    "introduction": "Kata ganti noun: subject, object, possessive, reflexive.",
+    "keyPoints": [
+      "Pronoun menggantikan noun agar tidak berulang.",
+      "Bentuk berubah menurut fungsi: subject (they), object (them), possessive (their/theirs), reflexive (themselves).",
+      "Pronoun harus jelas merujuk ke noun dan cocok jumlahnya."
+    ],
+    "examples": [
+      "`They invited us to the seminar.`",
+      "`The technician repaired the machine himself.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The students forgot his books.`",
+        "correct": "`The students forgot their books.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Pronouns**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT003",
+    "level": 1,
+    "title": "Main and helping verbs",
+    "competencyId": "CMP003",
+    "topic": "Parts of Speech",
+    "introduction": "Verb utama menyatakan tindakan/keadaan; auxiliary membantu membentuk tense/pertanyaan.",
+    "keyPoints": [
+      "Main verb membawa makna utama; auxiliary (be, have, do, modal) membantu membentuk tense, pertanyaan, dan negatif.",
+      "Setelah do/does/did gunakan base verb.",
+      "be + V-ing untuk continuous; be + V3 untuk passive."
+    ],
+    "examples": [
+      "`The students are studying.`",
+      "`The committee has approved the budget.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Did she wrote the report?`",
+        "correct": "`Did she write the report?`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Main and helping verbs**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT004",
+    "level": 1,
+    "title": "Adjectives and adverbs",
+    "competencyId": "CMP004",
+    "topic": "Parts of Speech",
+    "introduction": "Adjective menjelaskan noun; adverb menjelaskan verb/adjective/adverb.",
+    "keyPoints": [
+      "Adjective menjelaskan noun; adverb menjelaskan verb, adjective, atau adverb lain.",
+      "Banyak adverb dibentuk dari adjective + -ly (careful -> carefully).",
+      "Setelah linking verb (seem, become) gunakan adjective."
+    ],
+    "examples": [
+      "`The careful student answered quickly.`",
+      "`The results were remarkably consistent.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`She speaks clear.`",
+        "correct": "`She speaks clearly.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Adjectives and adverbs**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT005",
+    "level": 1,
+    "title": "Prepositions and conjunctions",
+    "competencyId": "CMP005",
+    "topic": "Parts of Speech",
+    "introduction": "Preposition menunjukkan hubungan; conjunction menghubungkan unsur kalimat.",
+    "keyPoints": [
+      "Preposition diikuti noun phrase (in the box, because of the rain).",
+      "Conjunction menghubungkan klausa (and, but, because, although).",
+      "because of/despite + noun phrase; because/although + klausa lengkap."
+    ],
+    "examples": [
+      "`The samples are in the box, and the lid is closed.`",
+      "`The samples are stored in the refrigerator, but the labels are missing.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Because the rain, we stayed.`",
+        "correct": "`Because of the rain, we stayed.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Prepositions and conjunctions**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT006",
+    "level": 1,
+    "title": "Common and proper nouns",
+    "competencyId": "CMP006",
+    "topic": "Nouns",
+    "introduction": "Nama umum vs nama khusus; proper noun memakai kapital.",
+    "keyPoints": [
+      "Proper noun (nama khusus) diawali huruf kapital.",
+      "Common noun tidak dikapitalkan kecuali di awal kalimat.",
+      "Nama bulan, hari, negara, dan bahasa dikapitalkan."
+    ],
+    "examples": [
+      "`The university is in Jakarta.`",
+      "`Professor Rahman visited Yogyakarta in March.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`She studies at the University of jakarta.`",
+        "correct": "`... University of Jakarta.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Common and proper nouns**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT007",
+    "level": 1,
+    "title": "Countable and uncountable nouns",
+    "competencyId": "CMP007",
+    "topic": "Nouns",
+    "introduction": "Bedakan noun yang bisa dihitung dan yang tidak biasa dihitung satuan.",
+    "keyPoints": [
+      "Countable noun punya bentuk plural (book, books).",
+      "Uncountable noun (information, equipment, research, advice) tidak diberi -s dan memakai verb singular.",
+      "many/few untuk countable; much/little untuk uncountable."
+    ],
+    "examples": [
+      "`many books; much information`",
+      "`The laboratory needs more equipment and several new microscopes.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The informations are useful.`",
+        "correct": "`The information is useful.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Countable and uncountable nouns**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT008",
+    "level": 1,
+    "title": "Singular, plural, irregular plural",
+    "competencyId": "CMP008",
+    "topic": "Nouns",
+    "introduction": "Pelajari plural reguler dan bentuk tidak beraturan.",
+    "keyPoints": [
+      "Plural reguler: +s/+es (study -> studies).",
+      "Plural tidak beraturan: child -> children, analysis -> analyses, criterion -> criteria.",
+      "Beberapa noun bentuknya sama: one species, two species."
+    ],
+    "examples": [
+      "`one analysis; two analyses`",
+      "`The two hypotheses were tested.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Many childs attended.`",
+        "correct": "`Many children attended.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Singular, plural, irregular plural**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT009",
+    "level": 1,
+    "title": "Verb forms",
+    "competencyId": "CMP009",
+    "topic": "Basic verbs",
+    "introduction": "Kenali base form, -s/-es, past, past participle, dan -ing.",
+    "keyPoints": [
+      "Ada lima bentuk verb: base, -s/-es, past, past participle, -ing.",
+      "Verb tidak beraturan perlu dihafal (write - wrote - written).",
+      "have/has/had + V3; be + V-ing."
+    ],
+    "examples": [
+      "`write, writes, wrote, written, writing`",
+      "`The team has chosen a new method.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`She has wrote a paper.`",
+        "correct": "`She has written a paper.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Verb forms**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT010",
+    "level": 1,
+    "title": "Action and linking verbs",
+    "competencyId": "CMP010",
+    "topic": "Basic verbs",
+    "introduction": "Action verb menyatakan tindakan; linking verb menghubungkan subject dengan complement.",
+    "keyPoints": [
+      "Action verb menyatakan tindakan; linking verb (be, seem, become, look, feel) menghubungkan subject dengan complement.",
+      "Setelah linking verb gunakan adjective, bukan adverb.",
+      "Verb seperti look, smell, taste bisa menjadi action atau linking verb."
+    ],
+    "examples": [
+      "`The results seem accurate.`",
+      "`The solution became cloudy after heating.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The plan seems well.`",
+        "correct": "`The plan seems good.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Action and linking verbs**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT011",
+    "level": 2,
+    "title": "Subject and predicate",
+    "competencyId": "CMP011",
+    "topic": "Sentence foundations",
+    "introduction": "Subject adalah yang dibicarakan; predicate memberi informasi tentang subject.",
+    "keyPoints": [
+      "Subject = yang dibicarakan; predicate = bagian dengan verb dan informasi tentang subject.",
+      "Kalimat lengkap membutuhkan subject dan finite verb.",
+      "Frasa di antara subject dan verb bukan subject."
+    ],
+    "examples": [
+      "`The lecture begins at nine.`",
+      "`The new regulations take effect next month.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Is important to read.`",
+        "correct": "`It is important to read.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Subject and predicate**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT012",
+    "level": 2,
+    "title": "Objects and complements",
+    "competencyId": "CMP012",
+    "topic": "Sentence foundations",
+    "introduction": "Object menerima tindakan; complement melengkapi makna subject/object.",
+    "keyPoints": [
+      "Direct object menerima tindakan; indirect object menerima manfaat (gave her a book).",
+      "Complement melengkapi subject (is a scientist) atau object (made him chairperson).",
+      "Beberapa verb butuh 'to' sebelum penerima (explain the rule to them)."
+    ],
+    "examples": [
+      "`The committee selected Maya chairperson.`",
+      "`The committee elected her treasurer.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`He explained me the rule.`",
+        "correct": "`He explained the rule to me.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Objects and complements**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT013",
+    "level": 2,
+    "title": "Basic sentence patterns",
+    "competencyId": "CMP013",
+    "topic": "Sentence foundations",
+    "introduction": "Pola S-V, S-V-O, S-V-C, dan pola umum lain.",
+    "keyPoints": [
+      "Pola dasar: S-V, S-V-O, S-V-C, S-V-O-O.",
+      "Verb transitif langsung diikuti object tanpa preposisi (discuss the results).",
+      "Intransitive verb tidak memerlukan object (The ice melted)."
+    ],
+    "examples": [
+      "`The researcher published a paper.`",
+      "`The researchers published their findings.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`We discussed about the plan.`",
+        "correct": "`We discussed the plan.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Basic sentence patterns**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT014",
+    "level": 2,
+    "title": "Statements, questions, negatives",
+    "competencyId": "CMP014",
+    "topic": "Sentence foundations",
+    "introduction": "Pahami urutan kata pada kalimat berita, tanya, dan negatif.",
+    "keyPoints": [
+      "Pernyataan: S + V. Pertanyaan: auxiliary + S + V.",
+      "Negatif memakai not setelah auxiliary; setelah do/does/did gunakan base verb.",
+      "Pertanyaan wh-: wh-word + auxiliary + S + V."
+    ],
+    "examples": [
+      "`Does the machine operate correctly?`",
+      "`The instrument does not measure humidity.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Where the samples are stored?`",
+        "correct": "`Where are the samples stored?`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Statements, questions, negatives**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT015",
+    "level": 2,
+    "title": "There is / there are",
+    "competencyId": "CMP015",
+    "topic": "Sentence foundations",
+    "introduction": "There is untuk singular/uncountable; there are untuk plural.",
+    "keyPoints": [
+      "There is + singular/uncountable; there are + plural.",
+      "Verb mengikuti noun setelah there, bukan kata there.",
+      "Untuk daftar, verb cocok dengan noun pertama."
+    ],
+    "examples": [
+      "`There are several explanations.`",
+      "`There is little evidence to support the claim.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`There is many reasons.`",
+        "correct": "`There are many reasons.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **There is / there are**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT016",
+    "level": 2,
+    "title": "A / an / the / zero article",
+    "competencyId": "CMP016",
+    "topic": "Articles and determiners",
+    "introduction": "Pilih article berdasarkan bunyi awal, kekhususan, dan konteks noun.",
+    "keyPoints": [
+      "A/an untuk noun singular countable yang umum; an sebelum bunyi vokal (an hour).",
+      "The untuk benda yang spesifik atau sudah diketahui.",
+      "Tanpa article untuk plural umum dan uncountable umum (research, water)."
+    ],
+    "examples": [
+      "`An experiment; the experiment; water`",
+      "`The experiment that we conducted was an important step.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`She is an university student.`",
+        "correct": "`She is a university student.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **A / an / the / zero article**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT017",
+    "level": 2,
+    "title": "This/that/these/those",
+    "competencyId": "CMP017",
+    "topic": "Articles and determiners",
+    "introduction": "Kata penunjuk harus cocok dengan jumlah dan konteks.",
+    "keyPoints": [
+      "This/that untuk singular; these/those untuk plural.",
+      "This/these = dekat; that/those = jauh (ruang, waktu, atau teks).",
+      "Determiner harus cocok dengan noun."
+    ],
+    "examples": [
+      "`These results are important.`",
+      "`Those findings were published in 2020.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`These result is clear.`",
+        "correct": "`This result is clear.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **This/that/these/those**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT018",
+    "level": 2,
+    "title": "Some/any/much/many/few/little",
+    "competencyId": "CMP018",
+    "topic": "Articles and determiners",
+    "introduction": "Sesuaikan determiner dengan countable/uncountable dan makna.",
+    "keyPoints": [
+      "many/few/a few + plural countable.",
+      "much/little/a little + uncountable.",
+      "some pada kalimat positif; any pada negatif dan pertanyaan."
+    ],
+    "examples": [
+      "`many students; much research`",
+      "`The library has few books on this topic but much information online.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`much students`",
+        "correct": "`many students`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Some/any/much/many/few/little**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT019",
+    "level": 2,
+    "title": "Subject/object/possessive pronouns",
+    "competencyId": "CMP019",
+    "topic": "Pronouns",
+    "introduction": "Bedakan I/me/my/mine dan bentuk lainnya sesuai fungsi.",
+    "keyPoints": [
+      "Subject: I, you, he, she, it, we, they; object: me, him, her, us, them.",
+      "Possessive adjective (my) di depan noun; possessive pronoun (mine) berdiri sendiri.",
+      "Setelah verb atau preposisi gunakan object pronoun."
+    ],
+    "examples": [
+      "`They invited us.`",
+      "`The decision was theirs, not ours.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`He gave the book to Maria and I.`",
+        "correct": "`... to Maria and me.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Subject/object/possessive pronouns**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT020",
+    "level": 2,
+    "title": "Indefinite pronouns",
+    "competencyId": "CMP020",
+    "topic": "Pronouns",
+    "introduction": "Each, everyone, someone, nobody memiliki aturan agreement tertentu.",
+    "keyPoints": [
+      "Everyone, someone, nobody, each = singular.",
+      "Verb dan pronoun yang merujuk padanya mengikuti bentuk singular.",
+      "Bedakan everyone dengan every one of."
+    ],
+    "examples": [
+      "`Everyone is ready.`",
+      "`Nobody has submitted the form yet.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Everyone are ready.`",
+        "correct": "`Everyone is ready.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Indefinite pronouns**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT021",
+    "level": 3,
+    "title": "Simple present and present continuous",
+    "competencyId": "CMP021",
+    "topic": "Core tenses",
+    "introduction": "Simple present untuk fakta/kebiasaan; present continuous untuk kegiatan berlangsung/situasi sementara.",
+    "keyPoints": [
+      "Simple present: fakta, kebiasaan, jadwal.",
+      "Present continuous: kegiatan yang sedang berlangsung atau sementara.",
+      "Stative verb (know, believe) jarang dipakai dalam bentuk continuous."
+    ],
+    "examples": [
+      "`Water boils at 100°C; the team is working.`",
+      "`The committee meets every Monday, but today it is meeting online.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Water is boiling at 100°C.`",
+        "correct": "`Water boils at 100°C.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Simple present and present continuous**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT022",
+    "level": 3,
+    "title": "Simple past and past continuous",
+    "competencyId": "CMP022",
+    "topic": "Core tenses",
+    "introduction": "Simple past untuk kejadian selesai; past continuous untuk kegiatan yang sedang berlangsung di masa lalu.",
+    "keyPoints": [
+      "Simple past: kejadian selesai pada waktu lampau yang jelas (yesterday, in 2020).",
+      "Past continuous: kegiatan yang sedang berlangsung saat kejadian lain.",
+      "Dengan penanda waktu lampau yang jelas, pakai V2, bukan have + V3."
+    ],
+    "examples": [
+      "`The team published the study; they were taking notes.`",
+      "`While the team was testing the sample, the power went out.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`I have seen him yesterday.`",
+        "correct": "`I saw him yesterday.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Simple past and past continuous**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT023",
+    "level": 3,
+    "title": "Present perfect and past perfect",
+    "competencyId": "CMP023",
+    "topic": "Core tenses",
+    "introduction": "Hubungkan kejadian lampau dengan masa kini atau kejadian lampau lain.",
+    "keyPoints": [
+      "Present perfect (have/has + V3): kejadian lampau yang relevan sekarang atau belum selesai.",
+      "Past perfect (had + V3): terjadi lebih dulu daripada kejadian lampau lain.",
+      "since + titik waktu; for + durasi."
+    ],
+    "examples": [
+      "`Scientists have discovered a species; the train had left.`",
+      "`By the time we arrived, the lecture had started.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`She is here since Monday.`",
+        "correct": "`She has been here since Monday.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Present perfect and past perfect**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT024",
+    "level": 3,
+    "title": "Future forms",
+    "competencyId": "CMP024",
+    "topic": "Core tenses",
+    "introduction": "Will, be going to, dan present continuous untuk makna masa depan.",
+    "keyPoints": [
+      "Will untuk prediksi atau keputusan spontan; be going to untuk rencana atau bukti saat ini.",
+      "Present continuous untuk rencana pasti; simple present untuk jadwal tetap.",
+      "Setelah will gunakan base verb."
+    ],
+    "examples": [
+      "`The conference will begin tomorrow.`",
+      "`The university is going to open a new library next year.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The conference will begins tomorrow.`",
+        "correct": "`The conference will begin tomorrow.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Future forms**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT025",
+    "level": 3,
+    "title": "Time expressions and tense consistency",
+    "competencyId": "CMP025",
+    "topic": "Core tenses",
+    "introduction": "Gunakan penanda waktu bersama konteks; jaga konsistensi tense.",
+    "keyPoints": [
+      "Penanda waktu menentukan tense: yesterday (past), since 2010 (present perfect), by 2030 (future perfect).",
+      "Jaga konsistensi tense dalam satu rangkaian peristiwa.",
+      "Hindari berpindah tense tanpa alasan waktu."
+    ],
+    "examples": [
+      "`By 2020, the team had completed the project.`",
+      "`By 2020, the team had completed the project.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Since 2010, the team studied the river.`",
+        "correct": "`Since 2010, the team has studied the river.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Time expressions and tense consistency**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT026",
+    "level": 3,
+    "title": "Basic subject-verb agreement",
+    "competencyId": "CMP026",
+    "topic": "Agreement basics",
+    "introduction": "Verb menyesuaikan subject inti, bukan noun terdekat.",
+    "keyPoints": [
+      "Verb mengikuti head noun subject, bukan noun terdekat.",
+      "Subject singular + verb-s; subject plural + base verb.",
+      "be: is/are/was/were harus cocok dengan subject."
+    ],
+    "examples": [
+      "`The list of items is complete.`",
+      "`The number of applicants has increased.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The list of items are complete.`",
+        "correct": "`The list of items is complete.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Basic subject-verb agreement**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT027",
+    "level": 3,
+    "title": "Be, have, do agreement",
+    "competencyId": "CMP027",
+    "topic": "Agreement basics",
+    "introduction": "Bentuk be/have/do berubah mengikuti subject dan tense.",
+    "keyPoints": [
+      "be: am/is/are/was/were; have: have/has/had; do: do/does/did.",
+      "He/she/it/noun singular -> is, has, does.",
+      "Setelah does/did/didn't gunakan base verb."
+    ],
+    "examples": [
+      "`She has a textbook; they are ready.`",
+      "`The students do not have enough time, but the teacher does.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`She have a textbook.`",
+        "correct": "`She has a textbook.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Be, have, do agreement**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT028",
+    "level": 3,
+    "title": "Simple comparative and superlative",
+    "competencyId": "CMP028",
+    "topic": "Comparisons",
+    "introduction": "Bandingkan dua atau lebih hal dengan bentuk yang tepat.",
+    "keyPoints": [
+      "Adjective pendek: -er/-est (fast -> faster -> fastest).",
+      "Adjective panjang: more/most (more efficient).",
+      "Tidak beraturan: good - better - best; bad - worse - worst. Jangan menggabungkan more dan -er."
+    ],
+    "examples": [
+      "`This method is faster than that one.`",
+      "`This approach is more reliable than the old one.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`more faster`",
+        "correct": "`faster`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Simple comparative and superlative**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT029",
+    "level": 4,
+    "title": "Perfect continuous tenses",
+    "competencyId": "CMP029",
+    "topic": "Complete tense system",
+    "introduction": "Menekankan durasi yang berlangsung sebelum atau sampai titik waktu tertentu.",
+    "keyPoints": [
+      "Present perfect continuous: have/has been + V-ing (durasi sampai sekarang).",
+      "Past perfect continuous: had been + V-ing (durasi sebelum titik di masa lampau).",
+      "Untuk durasi gunakan for/since."
+    ],
+    "examples": [
+      "`The team has been working for months.`",
+      "`They had been waiting for two hours when the lecturer arrived.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The team is working for months.`",
+        "correct": "`The team has been working for months.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Perfect continuous tenses**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT030",
+    "level": 4,
+    "title": "Future continuous and future perfect",
+    "competencyId": "CMP030",
+    "topic": "Complete tense system",
+    "introduction": "Menyatakan kegiatan yang berlangsung/selesai pada waktu masa depan.",
+    "keyPoints": [
+      "Future continuous: will be + V-ing (sedang berlangsung pada waktu tertentu di masa depan).",
+      "Future perfect: will have + V3 (selesai sebelum waktu di masa depan).",
+      "By + waktu masa depan sering memakai future perfect."
+    ],
+    "examples": [
+      "`By June, they will have finished the project.`",
+      "`By June, the team will have finished the first phase.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`By June they will have finish.`",
+        "correct": "`By June they will have finished.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Future continuous and future perfect**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT031",
+    "level": 4,
+    "title": "Tense sequence",
+    "competencyId": "CMP031",
+    "topic": "Complete tense system",
+    "introduction": "Jaga hubungan waktu dalam reported statements dan klausa.",
+    "keyPoints": [
+      "Setelah reporting verb lampau, tense umumnya mundur (is -> was, will -> would).",
+      "Fakta yang masih benar kadang tetap present.",
+      "Penanda waktu ikut berubah (tomorrow -> the next day)."
+    ],
+    "examples": [
+      "`He said that the results were accurate.`",
+      "`She said that the results were accurate.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`He said that he will come.`",
+        "correct": "`He said that he would come.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Tense sequence**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT032",
+    "level": 4,
+    "title": "Intervening phrases",
+    "competencyId": "CMP032",
+    "topic": "Subject-verb agreement",
+    "introduction": "Frasa di antara subject dan verb tidak mengubah jumlah subject inti.",
+    "keyPoints": [
+      "Frasa di antara subject dan verb (of ..., along with, together with) tidak mengubah jumlah subject.",
+      "Temukan head noun, lalu cocokkan verb.",
+      "Klausa relatif pun bisa menyisip di antara subject dan verb."
+    ],
+    "examples": [
+      "`The results of the test are available.`",
+      "`The report, along with two appendices, is attached.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The results of the test is available.`",
+        "correct": "`The results of the test are available.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Intervening phrases**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT033",
+    "level": 4,
+    "title": "Indefinite pronouns and quantifiers",
+    "competencyId": "CMP033",
+    "topic": "Subject-verb agreement",
+    "introduction": "Each/every biasanya singular; all/some bergantung noun yang dirujuk.",
+    "keyPoints": [
+      "Each, every, either, neither + singular.",
+      "All/most/some/half: ikuti noun setelah of.",
+      "None bergantung noun yang dirujuk (formal: singular)."
+    ],
+    "examples": [
+      "`Each of the samples is labeled.`",
+      "`Most of the data were collected in 2021.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Each of the samples are labeled.`",
+        "correct": "`Each of the samples is labeled.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Indefinite pronouns and quantifiers**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT034",
+    "level": 4,
+    "title": "Either/or, neither/nor, there constructions",
+    "competencyId": "CMP034",
+    "topic": "Subject-verb agreement",
+    "introduction": "Periksa subject terdekat pada correlative conjunction dan noun setelah there.",
+    "keyPoints": [
+      "either...or / neither...nor: verb cocok dengan subject terdekat.",
+      "There + verb: verb cocok dengan noun yang mengikutinya.",
+      "both...and selalu plural."
+    ],
+    "examples": [
+      "`Neither the students nor the instructor is absent.`",
+      "`There are two options and one alternative.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Neither the students nor the teacher are present.`",
+        "correct": "`... nor the teacher is present.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Either/or, neither/nor, there constructions**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT035",
+    "level": 4,
+    "title": "Time/place prepositions",
+    "competencyId": "CMP035",
+    "topic": "Prepositions",
+    "introduction": "At, on, in dan preposisi lain dipilih sesuai hubungan waktu/tempat.",
+    "keyPoints": [
+      "At untuk titik/jam (at 9:00, at the entrance); on untuk hari/tanggal/permukaan (on Monday, on the floor); in untuk bulan/tahun/area (in May, in the lab).",
+      "Jangan menambah preposisi yang tidak perlu.",
+      "Banyak kombinasi bersifat tetap."
+    ],
+    "examples": [
+      "`The seminar begins at noon.`",
+      "`The meeting is on Tuesday at noon in Room 5.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The seminar starts on 9:00.`",
+        "correct": "`The seminar starts at 9:00.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Time/place prepositions**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT036",
+    "level": 4,
+    "title": "Adjective/verb + preposition",
+    "competencyId": "CMP036",
+    "topic": "Prepositions",
+    "introduction": "Beberapa kata lazim diikuti preposisi tertentu.",
+    "keyPoints": [
+      "Banyak adjective/verb punya preposisi tetap: interested in, depend on, similar to, consist of.",
+      "Hafalkan sebagai satu unit.",
+      "Setelah preposisi gunakan noun atau gerund."
+    ],
+    "examples": [
+      "`interested in; refer to; depend on`",
+      "`The outcome depends on several factors.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`depend of`",
+        "correct": "`depend on`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Adjective/verb + preposition**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT037",
+    "level": 4,
+    "title": "Coordinating and subordinating conjunctions",
+    "competencyId": "CMP037",
+    "topic": "Conjunctions",
+    "introduction": "And/but/or menghubungkan unsur setara; because/although/if memperkenalkan klausa.",
+    "keyPoints": [
+      "Coordinating (and, but, or, so) menghubungkan unsur setara.",
+      "Subordinating (because, although, if, when) membuka dependent clause.",
+      "although/because + klausa; despite/because of + noun phrase."
+    ],
+    "examples": [
+      "`Although the sample was small, the result was useful.`",
+      "`Although the sample was small, the result was useful.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Despite the data were limited ...`",
+        "correct": "`Although the data were limited ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Coordinating and subordinating conjunctions**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT038",
+    "level": 4,
+    "title": "Conjunctive adverbs and punctuation",
+    "competencyId": "CMP038",
+    "topic": "Conjunctions",
+    "introduction": "However/therefore/moreover memerlukan tanda baca yang tepat.",
+    "keyPoints": [
+      "However, therefore, moreover adalah conjunctive adverb, bukan conjunction.",
+      "Pola: klausa; however, klausa. atau Klausa. However, klausa.",
+      "Dua klausa tidak boleh digabung hanya dengan koma (comma splice)."
+    ],
+    "examples": [
+      "`The data were limited; however, the trend was clear.`",
+      "`The sample was small; therefore, the results should be interpreted carefully.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The data were limited, however the trend was clear.`",
+        "correct": "`The data were limited; however, the trend was clear.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Conjunctive adverbs and punctuation**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT039",
+    "level": 5,
+    "title": "Passive forms across tenses",
+    "competencyId": "CMP039",
+    "topic": "Passive voice",
+    "introduction": "Passive menekankan penerima tindakan; bentuk be + past participle.",
+    "keyPoints": [
+      "Passive = be + V3; tense ditunjukkan oleh be.",
+      "Gunakan passive ketika pelaku tidak penting atau tidak diketahui.",
+      "Pelaku (agent) ditulis dengan by."
+    ],
+    "examples": [
+      "`The samples were examined.`",
+      "`The report was written by a team of engineers.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The samples were examine.`",
+        "correct": "`The samples were examined.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Passive forms across tenses**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT040",
+    "level": 5,
+    "title": "Passive with modals and agent",
+    "competencyId": "CMP040",
+    "topic": "Passive voice",
+    "introduction": "Modal passive memakai modal + be + V3; by-agent ditulis jika penting.",
+    "keyPoints": [
+      "Modal passive: modal + be + V3 (must be verified).",
+      "Perfect modal passive: modal + have been + V3.",
+      "Setelah modal gunakan bentuk dasar."
+    ],
+    "examples": [
+      "`The results must be verified.`",
+      "`The results should be checked twice.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The results must verified.`",
+        "correct": "`The results must be verified.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Passive with modals and agent**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT041",
+    "level": 5,
+    "title": "Gerunds as subject/object",
+    "competencyId": "CMP041",
+    "topic": "Verb patterns",
+    "introduction": "Gerund adalah verb-ing yang berfungsi seperti noun.",
+    "keyPoints": [
+      "Gerund (V-ing) berfungsi sebagai noun: subject, object, atau setelah preposisi.",
+      "Gerund sebagai subject memakai verb singular.",
+      "Awali kalimat dengan Reading, bukan Read."
+    ],
+    "examples": [
+      "`Reading improves vocabulary.`",
+      "`Writing clearly takes practice.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Read widely improves vocabulary.`",
+        "correct": "`Reading widely improves vocabulary.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Gerunds as subject/object**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT042",
+    "level": 5,
+    "title": "Infinitives and verb + infinitive",
+    "competencyId": "CMP042",
+    "topic": "Verb patterns",
+    "introduction": "To-infinitive dapat menjadi pelengkap verb/adjective atau tujuan.",
+    "keyPoints": [
+      "To-infinitive setelah decide, plan, want, hope, agree.",
+      "verb + object + to-infinitive: allow, encourage, ask, require.",
+      "Untuk tujuan: to + base verb."
+    ],
+    "examples": [
+      "`The team decided to repeat the test.`",
+      "`The university plans to expand its library.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The rule allowed them submit.`",
+        "correct": "`The rule allowed them to submit.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Infinitives and verb + infinitive**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT043",
+    "level": 5,
+    "title": "Verb + gerund/infinitive patterns",
+    "competencyId": "CMP043",
+    "topic": "Verb patterns",
+    "introduction": "Beberapa verb memiliki pola pelengkap khusus; makna kadang berubah.",
+    "keyPoints": [
+      "Diikuti gerund: avoid, enjoy, finish, suggest, consider, postpone.",
+      "Diikuti infinitive: decide, plan, agree, refuse.",
+      "Stop, remember, try dapat berubah makna menurut pola."
+    ],
+    "examples": [
+      "`They avoided making errors.`",
+      "`The team finished collecting the data.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`He suggested to postpone.`",
+        "correct": "`He suggested postponing.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Verb + gerund/infinitive patterns**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT044",
+    "level": 5,
+    "title": "That-clauses after verbs",
+    "competencyId": "CMP044",
+    "topic": "Verb patterns",
+    "introduction": "Verb tertentu diikuti that-clause sebagai object.",
+    "keyPoints": [
+      "Verb seperti say, suggest, show, conclude diikuti that-clause.",
+      "That sering boleh dihilangkan, tetapi klausa tetap lengkap.",
+      "Jangan menambah preposisi sebelum that."
+    ],
+    "examples": [
+      "`The report suggests that the method is effective.`",
+      "`The study shows that regular practice improves accuracy.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`They concluded about that it was small.`",
+        "correct": "`They concluded that it was small.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **That-clauses after verbs**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT045",
+    "level": 5,
+    "title": "Ability, possibility, obligation, advice",
+    "competencyId": "CMP045",
+    "topic": "Modals",
+    "introduction": "Can/may/might/must/should menyatakan modalitas yang berbeda.",
+    "keyPoints": [
+      "can/could = kemampuan atau kemungkinan; may/might = kemungkinan; must = keharusan atau kesimpulan kuat; should = saran.",
+      "Modal tidak memakai -s dan tidak memakai to sesudahnya.",
+      "Setelah modal gunakan base verb."
+    ],
+    "examples": [
+      "`The results may indicate a pattern.`",
+      "`The results may indicate a trend.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Students should to submit.`",
+        "correct": "`Students should submit.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Ability, possibility, obligation, advice**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT046",
+    "level": 5,
+    "title": "Zero and first conditional",
+    "competencyId": "CMP046",
+    "topic": "Conditionals",
+    "introduction": "Fakta umum dan kemungkinan nyata di masa depan.",
+    "keyPoints": [
+      "Zero conditional: if + present, present (fakta).",
+      "First conditional: if + present, will + base verb (kemungkinan nyata).",
+      "Jangan memakai will di klausa if."
+    ],
+    "examples": [
+      "`If water reaches 100°C, it boils.`",
+      "`If the solution is heated, it expands.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`If it will rain, ...`",
+        "correct": "`If it rains, ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Zero and first conditional**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT047",
+    "level": 5,
+    "title": "Second, third, and mixed conditionals",
+    "competencyId": "CMP047",
+    "topic": "Conditionals",
+    "introduction": "Situasi hipotetis saat ini, masa lalu, atau gabungan keduanya.",
+    "keyPoints": [
+      "Second conditional: if + past, would + base verb (hipotetis sekarang).",
+      "Third conditional: if + past perfect, would have + V3 (hipotetis lampau).",
+      "Jangan memakai would di klausa if."
+    ],
+    "examples": [
+      "`If they had checked the data, they would have found the error.`",
+      "`If the budget were larger, the team would hire more staff.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`If they would have checked ...`",
+        "correct": "`If they had checked ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Second, third, and mixed conditionals**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT048",
+    "level": 6,
+    "title": "Adjective vs adverb",
+    "competencyId": "CMP048",
+    "topic": "Modifiers",
+    "introduction": "Pilih bentuk yang menjelaskan noun atau verb/adjective.",
+    "keyPoints": [
+      "Adjective menerangkan noun; adverb menerangkan verb, adjective, atau adverb.",
+      "Perhatikan posisinya: effective method vs works effectively.",
+      "good (adjective) vs well (adverb)."
+    ],
+    "examples": [
+      "`The method is effective; it works effectively.`",
+      "`The system works efficiently under heavy loads.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The machine runs smooth.`",
+        "correct": "`The machine runs smoothly.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Adjective vs adverb**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT049",
+    "level": 6,
+    "title": "Adjective order and position",
+    "competencyId": "CMP049",
+    "topic": "Modifiers",
+    "introduction": "Adjective dapat muncul sebelum noun atau setelah linking verb.",
+    "keyPoints": [
+      "Urutan umum adjective: opini, ukuran, usia, bentuk, warna, asal, bahan.",
+      "Adjective bisa sebelum noun atau setelah linking verb.",
+      "Adjective tidak berubah mengikuti jumlah noun."
+    ],
+    "examples": [
+      "`a significant scientific discovery`",
+      "`She bought a small round wooden table.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`a metal large container`",
+        "correct": "`a large metal container`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Adjective order and position**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT050",
+    "level": 6,
+    "title": "Comparative/superlative and as...as",
+    "competencyId": "CMP050",
+    "topic": "Comparisons",
+    "introduction": "Bandingkan unsur yang sejenis dengan bentuk yang tepat.",
+    "keyPoints": [
+      "Comparative + than; as + adjective + as.",
+      "Bandingkan hal yang sejenis.",
+      "Jangan menggabungkan more dengan -er."
+    ],
+    "examples": [
+      "`The second sample is as large as the first.`",
+      "`The second sample is as large as the first.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`as larger as`",
+        "correct": "`as large as`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Comparative/superlative and as...as**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT051",
+    "level": 6,
+    "title": "Too, enough, so, such",
+    "competencyId": "CMP051",
+    "topic": "Modifiers",
+    "introduction": "Pola intensifier berbeda; perhatikan adjective, noun, dan clause setelahnya.",
+    "keyPoints": [
+      "too + adjective (terlalu) + to-infinitive; adjective + enough + to.",
+      "so + adjective + that; such + (a) + noun + that.",
+      "Enough ditaruh setelah adjective."
+    ],
+    "examples": [
+      "`The solution was too weak to use.`",
+      "`The solution was too weak to be useful.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`so a difficult test that ...`",
+        "correct": "`such a difficult test that ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Too, enough, so, such**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT052",
+    "level": 6,
+    "title": "Misplaced and dangling modifiers",
+    "competencyId": "CMP052",
+    "topic": "Modifiers",
+    "introduction": "Letakkan modifier dekat unsur yang dijelaskan agar makna jelas.",
+    "keyPoints": [
+      "Modifier harus dekat dengan kata yang diterangkan.",
+      "Frasa pembuka (After reading ...) harus merujuk ke subject klausa utama.",
+      "Dangling modifier: pelaku yang dimaksud tidak muncul sebagai subject."
+    ],
+    "examples": [
+      "`After reviewing the data, the researcher wrote a report.`",
+      "`After reviewing the data, the researcher wrote a report.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Reading the report, the errors were obvious.`",
+        "correct": "`Reading the report, we noticed the errors.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Misplaced and dangling modifiers**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT053",
+    "level": 6,
+    "title": "Prefixes, suffixes, derivation",
+    "competencyId": "CMP053",
+    "topic": "Word forms",
+    "introduction": "Sufiks/prefix mengubah kelas kata atau makna.",
+    "keyPoints": [
+      "Akhiran menentukan kelas kata: -tion/-ness/-ity (noun), -ive/-al/-ous (adjective), -ly (adverb), -ize/-ify (verb).",
+      "Lihat posisi kata dalam kalimat sebelum memilih bentuk.",
+      "Prefix mengubah makna (un-, re-, dis-)."
+    ],
+    "examples": [
+      "`analyze → analysis → analytical`",
+      "`analyze -> analysis -> analytical -> analytically`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`the effective of the method`",
+        "correct": "`the effectiveness of the method`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Prefixes, suffixes, derivation**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT054",
+    "level": 6,
+    "title": "-ed and -ing adjectives",
+    "competencyId": "CMP054",
+    "topic": "Participial adjectives",
+    "introduction": "Bedakan sesuatu yang menimbulkan perasaan dan yang merasakan.",
+    "keyPoints": [
+      "-ed: yang merasakan (bored); -ing: yang menyebabkan perasaan (boring).",
+      "Orang/hewan yang merasakan -> -ed; sesuatu yang menyebabkan -> -ing.",
+      "Keduanya berfungsi sebagai adjective."
+    ],
+    "examples": [
+      "`The lecture was confusing; students were confused.`",
+      "`The confused students asked for another explanation.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The lecture was bored.`",
+        "correct": "`The lecture was boring.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **-ed and -ing adjectives**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT055",
+    "level": 6,
+    "title": "Quantifiers and complex noun phrases",
+    "competencyId": "CMP055",
+    "topic": "Noun phrases",
+    "introduction": "Gabungkan determiner, modifier, dan noun head secara tepat.",
+    "keyPoints": [
+      "A number of + plural; the number of + singular.",
+      "Quantifier harus cocok dengan countability noun.",
+      "Head noun menentukan agreement."
+    ],
+    "examples": [
+      "`a number of important studies`",
+      "`A number of important studies support this view.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`A number of study were published.`",
+        "correct": "`A number of studies were published.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Quantifiers and complex noun phrases**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT056",
+    "level": 6,
+    "title": "Appositive noun phrases",
+    "competencyId": "CMP056",
+    "topic": "Appositives",
+    "introduction": "Noun phrase tambahan menjelaskan noun lain.",
+    "keyPoints": [
+      "Appositive = noun phrase yang menjelaskan noun lain, dipisah koma.",
+      "Tidak memuat finite verb sendiri.",
+      "Jangan menambah pronoun."
+    ],
+    "examples": [
+      "`Marie Curie, a pioneering scientist, won two Nobel Prizes.`",
+      "`Marie Curie, a pioneering scientist, won two Nobel Prizes.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Einstein, he was a physicist, ...`",
+        "correct": "`Einstein, a physicist, ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Appositive noun phrases**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT057",
+    "level": 7,
+    "title": "Independent and dependent clauses",
+    "competencyId": "CMP057",
+    "topic": "Clauses",
+    "introduction": "Independent clause bisa berdiri sendiri; dependent clause membutuhkan klausa utama.",
+    "keyPoints": [
+      "Independent clause: subject + finite verb dan bisa berdiri sendiri.",
+      "Dependent clause dibuka subordinator dan membutuhkan klausa utama.",
+      "Dua independent clause perlu penghubung yang tepat (and, titik koma)."
+    ],
+    "examples": [
+      "`Although the sample was small, the result was useful.`",
+      "`Because the data were incomplete, the study was repeated.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Although the sample was small.`",
+        "correct": "`Although the sample was small, the result was useful.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Independent and dependent clauses**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT058",
+    "level": 7,
+    "title": "Noun clauses",
+    "competencyId": "CMP058",
+    "topic": "Clauses",
+    "introduction": "Klausa yang berfungsi sebagai noun, sering diawali that/what/whether/why.",
+    "keyPoints": [
+      "Noun clause diawali that, whether, if, what, why, how, who.",
+      "Dapat menjadi subject, object, atau complement.",
+      "Noun clause sebagai subject memakai verb singular."
+    ],
+    "examples": [
+      "`What the study reveals is important.`",
+      "`What the study reveals is important.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`He asked that they had read it.`",
+        "correct": "`He asked whether they had read it.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Noun clauses**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT059",
+    "level": 7,
+    "title": "Adjective/relative clauses",
+    "competencyId": "CMP059",
+    "topic": "Clauses",
+    "introduction": "Klausa yang menjelaskan noun; gunakan relative pronoun/adverb yang tepat.",
+    "keyPoints": [
+      "who (orang), which (benda), that (restrictive), whose (kepemilikan), where/when.",
+      "Relative pronoun menggantikan subject atau object di klausa relatif.",
+      "Dalam gaya formal: preposisi + whom/which."
+    ],
+    "examples": [
+      "`The theory that explains the pattern...`",
+      "`The theory that explains the pattern is widely accepted.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The scientist which discovered ...`",
+        "correct": "`The scientist who discovered ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Adjective/relative clauses**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT060",
+    "level": 7,
+    "title": "Adverb clauses",
+    "competencyId": "CMP060",
+    "topic": "Clauses",
+    "introduction": "Menjelaskan waktu, sebab, kontras, syarat, tujuan, atau hasil.",
+    "keyPoints": [
+      "Waktu: when, while, after; sebab: because; kontras: although; syarat: if, unless; tujuan: so that.",
+      "Adverb clause punya subject dan verb sendiri.",
+      "Beri koma jika adverb clause berada di awal kalimat."
+    ],
+    "examples": [
+      "`Because the data were incomplete, the study was repeated.`",
+      "`Because the data were incomplete, the study was repeated.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Despite the equipment was old ...`",
+        "correct": "`Although the equipment was old ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Adverb clauses**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT061",
+    "level": 7,
+    "title": "Relative pronouns and punctuation",
+    "competencyId": "CMP061",
+    "topic": "Clauses",
+    "introduction": "Bedakan restrictive/nonrestrictive clauses dan penggunaan koma.",
+    "keyPoints": [
+      "Restrictive (tanpa koma): mengidentifikasi noun, boleh memakai that.",
+      "Nonrestrictive (dengan koma): informasi tambahan, gunakan which/who, bukan that.",
+      "whose untuk kepemilikan."
+    ],
+    "examples": [
+      "`The samples, which were stored properly, remained stable.`",
+      "`The samples, which were stored properly, remained stable.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The report, that was published ...,`",
+        "correct": "`The report, which was published ...,`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Relative pronouns and punctuation**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT062",
+    "level": 7,
+    "title": "Noun clause word order",
+    "competencyId": "CMP062",
+    "topic": "Clauses",
+    "introduction": "Noun clause memakai statement word order, bukan susunan pertanyaan.",
+    "keyPoints": [
+      "Noun clause memakai urutan pernyataan: wh-word + subject + verb.",
+      "Tidak ada do/does/did dan tidak ada inversi.",
+      "Hanya pertanyaan langsung yang memakai inversi."
+    ],
+    "examples": [
+      "`The report explains why the method works.`",
+      "`The report explains why the method works.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`explains why did the method fail`",
+        "correct": "`explains why the method failed`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Noun clause word order**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT063",
+    "level": 8,
+    "title": "Reduced adjective clauses",
+    "competencyId": "CMP063",
+    "topic": "Reduced structures",
+    "introduction": "Relative clause dapat dipadatkan jika syarat subject/verb terpenuhi.",
+    "keyPoints": [
+      "Relative clause aktif -> V-ing (the students participating).",
+      "Relative clause pasif -> V3 (the data collected).",
+      "Hilangkan relative pronoun + be."
+    ],
+    "examples": [
+      "`The students participating in the study...`",
+      "`The documents collected during the investigation were stored.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The researchers who conducting ...`",
+        "correct": "`The researchers conducting ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Reduced adjective clauses**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT064",
+    "level": 8,
+    "title": "Reduced adverb clauses",
+    "competencyId": "CMP064",
+    "topic": "Reduced structures",
+    "introduction": "Subjek dan be dapat dihilangkan pada kondisi tertentu.",
+    "keyPoints": [
+      "Adverb clause dapat dipersingkat jika subject sama: while conducting, when completed.",
+      "Pilih -ing (aktif) atau V3 (pasif).",
+      "Subject klausa utama harus pelaku dari frasa tersebut."
+    ],
+    "examples": [
+      "`While conducting the test, the team recorded the data.`",
+      "`While conducting the test, the team recorded the data.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`When completed the survey, the participants ...`",
+        "correct": "`When completing the survey, the participants ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Reduced adverb clauses**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT065",
+    "level": 8,
+    "title": "Present and past participles",
+    "competencyId": "CMP065",
+    "topic": "Participles",
+    "introduction": "V-ing dan V3 dapat menjadi modifier; bedakan makna aktif/pasif.",
+    "keyPoints": [
+      "Present participle (-ing): aktif/berlangsung (rising temperature).",
+      "Past participle (V3): pasif/selesai (the data collected).",
+      "Bedakan dari adjective -ed/-ing."
+    ],
+    "examples": [
+      "`the rising temperature; the data collected`",
+      "`The results obtained in 2020 were reanalyzed.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`the data collecting`",
+        "correct": "`the data collected`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Present and past participles**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT066",
+    "level": 8,
+    "title": "Participial phrases",
+    "competencyId": "CMP066",
+    "topic": "Participles",
+    "introduction": "Frasa participle harus merujuk jelas pada noun yang dimodifikasi.",
+    "keyPoints": [
+      "Participial phrase membuka kalimat: Having + V3 (lebih dulu) atau V-ing (bersamaan).",
+      "Subject klausa utama = pelaku participle.",
+      "Beri koma setelah frasa pembuka."
+    ],
+    "examples": [
+      "`Having completed the analysis, the team wrote a report.`",
+      "`Having completed the analysis, the team wrote a report.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Have completed the analysis, ...`",
+        "correct": "`Having completed the analysis, ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Participial phrases**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT067",
+    "level": 8,
+    "title": "Infinitive phrases",
+    "competencyId": "CMP067",
+    "topic": "Infinitives",
+    "introduction": "To-infinitive berfungsi sebagai noun, adjective, atau adverb.",
+    "keyPoints": [
+      "To-infinitive bisa menjadi noun, adjective, atau adverb.",
+      "Setelah to gunakan base verb.",
+      "Tujuan: to / in order to + base verb."
+    ],
+    "examples": [
+      "`The aim is to identify the cause.`",
+      "`The aim is to identify the cause.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`to reducing`",
+        "correct": "`to reduce`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Infinitive phrases**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT068",
+    "level": 8,
+    "title": "Gerund phrases and prepositions",
+    "competencyId": "CMP068",
+    "topic": "Gerunds",
+    "introduction": "Gerund phrase berfungsi seperti noun dan sering mengikuti preposition.",
+    "keyPoints": [
+      "Gerund phrase berfungsi sebagai subject, object, atau setelah preposisi.",
+      "after/before/by/without + V-ing.",
+      "Gerund sebagai subject memakai verb singular."
+    ],
+    "examples": [
+      "`Collecting accurate data requires time.`",
+      "`Collecting accurate data requires time.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`After analyze the data ...`",
+        "correct": "`After analyzing the data ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Gerund phrases and prepositions**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT069",
+    "level": 9,
+    "title": "Agreement in complex subjects",
+    "competencyId": "CMP069",
+    "topic": "Agreement",
+    "introduction": "Subject panjang ditentukan oleh head noun.",
+    "keyPoints": [
+      "Temukan head noun pada subject yang panjang.",
+      "Of-phrase, klausa relatif, dan participial phrase tidak mengubah agreement.",
+      "the number of + singular; a number of + plural."
+    ],
+    "examples": [
+      "`The analysis of several samples reveals a pattern.`",
+      "`The analysis of several samples reveals a pattern.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The development of new technologies have ...`",
+        "correct": "`The development of new technologies has ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Agreement in complex subjects**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT070",
+    "level": 9,
+    "title": "Negative and restrictive inversion",
+    "competencyId": "CMP070",
+    "topic": "Inversion",
+    "introduction": "Rarely, never, not only, only after di awal dapat memicu inversi.",
+    "keyPoints": [
+      "never, rarely, seldom, hardly, not only, only after di awal -> auxiliary + subject + verb.",
+      "Tanpa auxiliary, tambahkan do/does/did.",
+      "So + adjective di awal juga memicu inversi."
+    ],
+    "examples": [
+      "`Rarely does the instrument fail.`",
+      "`Not only did the team finish early, but it also saved money.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Rarely the instrument fails.`",
+        "correct": "`Rarely does the instrument fail.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Negative and restrictive inversion**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT071",
+    "level": 9,
+    "title": "Mandative subjunctive",
+    "competencyId": "CMP071",
+    "topic": "Subjunctive",
+    "introduction": "Base verb digunakan setelah ekspresi rekomendasi/keharusan tertentu.",
+    "keyPoints": [
+      "Setelah recommend, suggest, insist, demand, require + that: gunakan base verb.",
+      "Bentuk pasif: be + V3.",
+      "Tidak ada -s dan tidak ada perubahan tense."
+    ],
+    "examples": [
+      "`The committee recommended that he submit the report.`",
+      "`The committee recommended that he submit the report.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`demanded that every employee attends`",
+        "correct": "`demanded that every employee attend`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Mandative subjunctive**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT072",
+    "level": 9,
+    "title": "Were subjunctive",
+    "competencyId": "CMP072",
+    "topic": "Subjunctive",
+    "introduction": "Were digunakan dalam kondisi hipotetis yang tidak nyata.",
+    "keyPoints": [
+      "Dalam kondisi tidak nyata, were dipakai untuk semua subject: If I were ...",
+      "would tidak dipakai di klausa if.",
+      "wish + were / past perfect."
+    ],
+    "examples": [
+      "`If I were the director, I would revise the policy.`",
+      "`If I were the director, I would revise the policy.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`If the budget would be larger ...`",
+        "correct": "`If the budget were larger ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Were subjunctive**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT073",
+    "level": 9,
+    "title": "Parallel structure",
+    "competencyId": "CMP073",
+    "topic": "Parallelism",
+    "introduction": "Unsur yang setara harus memiliki bentuk gramatikal sejajar.",
+    "keyPoints": [
+      "Unsur setara memakai bentuk sama: noun-noun, V-ing - V-ing, to V - to V.",
+      "Pasangan: both...and, not only...but also, either...or.",
+      "Periksa unsur setelah and/or."
+    ],
+    "examples": [
+      "`The course teaches reading, writing, and speaking.`",
+      "`The course teaches reading, writing, and speaking.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`reading, writing, and to speak`",
+        "correct": "`reading, writing, and speaking`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Parallel structure**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT074",
+    "level": 9,
+    "title": "Faulty comparison and logical reference",
+    "competencyId": "CMP074",
+    "topic": "Comparison",
+    "introduction": "Bandingkan unsur sejenis dan pastikan referensinya jelas.",
+    "keyPoints": [
+      "Bandingkan hal yang sejenis (suhu dengan suhu).",
+      "Gunakan that of / those of untuk menghindari pengulangan noun.",
+      "Jangan membandingkan orang dengan benda."
+    ],
+    "examples": [
+      "`The climate of City A is warmer than that of City B.`",
+      "`The climate of City A is warmer than that of City B.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The population of Jakarta is larger than Bandung.`",
+        "correct": "`... than that of Bandung.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Faulty comparison and logical reference**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT075",
+    "level": 10,
+    "title": "Sentence completeness",
+    "competencyId": "CMP075",
+    "topic": "Sentence analysis",
+    "introduction": "Periksa subject, finite verb, dan klausa utama yang lengkap.",
+    "keyPoints": [
+      "Kalimat lengkap: subject + finite verb + klausa utama.",
+      "Fragment: dependent clause atau frasa tanpa finite verb utama.",
+      "Periksa apakah klausa that/who tanpa sengaja menggantikan verb utama."
+    ],
+    "examples": [
+      "`Although the theory is accepted, further research is needed.`",
+      "`Although the theory is accepted, further research is needed.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The theory that explains the pattern widely accepted.`",
+        "correct": "`... is widely accepted.`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Sentence completeness**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT076",
+    "level": 10,
+    "title": "Word form in context",
+    "competencyId": "CMP076",
+    "topic": "Word forms",
+    "introduction": "Pilih noun/verb/adjective/adverb berdasarkan fungsi sintaksis dan makna.",
+    "keyPoints": [
+      "Tentukan fungsi slot: noun, verb, adjective, atau adverb.",
+      "Perhatikan akhiran kata.",
+      "Lihat kata sekitar: article -> noun; be/very -> adjective; verb -> adverb."
+    ],
+    "examples": [
+      "`The findings were statistically significant.`",
+      "`The findings were statistically significant.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`statistically significance`",
+        "correct": "`statistically significant`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Word form in context**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT077",
+    "level": 10,
+    "title": "Phrasal verbs and fixed prepositions",
+    "competencyId": "CMP077",
+    "topic": "Idiomatic usage",
+    "introduction": "Beberapa verb/adjective/noun memiliki pasangan preposisi atau ungkapan lazim.",
+    "keyPoints": [
+      "Preposisi tetap: consist of, depend on, refer to, similar to.",
+      "Phrasal verb: call off (membatalkan), carry out, point out.",
+      "Preposisi tidak boleh diganti sembarangan."
+    ],
+    "examples": [
+      "`The outcome depends on several factors.`",
+      "`The outcome depends on several factors.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`consists from`",
+        "correct": "`consists of`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Phrasal verbs and fixed prepositions**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT078",
+    "level": 10,
+    "title": "Formal academic structures",
+    "competencyId": "CMP078",
+    "topic": "Academic register",
+    "introduction": "Pilih struktur dan pilihan kata sesuai konteks akademis.",
+    "keyPoints": [
+      "Gunakan konektor formal dengan benar (despite + noun phrase, although + klausa).",
+      "Hindari kontraksi dan idiom informal dalam tulisan akademis.",
+      "Nominalisasi memadatkan informasi."
+    ],
+    "examples": [
+      "`The results indicate a substantial difference.`",
+      "`The results indicate a substantial difference.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`Despite of the budget ...`",
+        "correct": "`Despite the budget ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Formal academic structures**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT079",
+    "level": 10,
+    "title": "Mixed error recognition",
+    "competencyId": "CMP079",
+    "topic": "Integrated practice",
+    "introduction": "Gabungkan pemeriksaan agreement, tense, modifier, clause, dan word form.",
+    "keyPoints": [
+      "Periksa berurutan: subject-verb, tense, word form, preposisi, paralelisme, modifier.",
+      "Tandai head noun.",
+      "Hanya satu bagian bergaris bawah yang salah."
+    ],
+    "examples": [
+      "`The list of procedures is included in the appendix.`",
+      "`The list of procedures is included in the appendix.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The number of students who attends ...`",
+        "correct": "`... who attend ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Mixed error recognition**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  },
+  {
+    "id": "MAT080",
+    "level": 10,
+    "title": "Integrated sentence completion",
+    "competencyId": "CMP080",
+    "topic": "Integrated practice",
+    "introduction": "Pilih opsi yang membuat kalimat lengkap, logis, dan gramatikal.",
+    "keyPoints": [
+      "Pastikan opsi membuat kalimat punya subject, finite verb, dan logika.",
+      "Masukkan tiap opsi ke dalam kalimat untuk diuji.",
+      "Perhatikan inversi, reduksi klausa, dan paralelisme."
+    ],
+    "examples": [
+      "`Only after the data were reviewed did the team publish the report.`",
+      "`Only after the data were reviewed did the team publish the report.`"
+    ],
+    "commonMistakes": [
+      {
+        "incorrect": "`The more carefully ..., more reliable ...`",
+        "correct": "`..., the more reliable ...`"
+      }
+    ],
+    "toeflTips": "Saat menemukan soal yang berkaitan dengan **Integrated sentence completion**, cari petunjuk struktur kalimat (subjek, kata kerja, bentuk kata, dan hubungan antarbagian). Cocokkan dengan aturan di atas; jangan hanya menebak berdasarkan kalimat yang terdengar familiar."
+  }
+]
