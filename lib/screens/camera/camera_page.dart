@@ -1,6 +1,4 @@
 
-import 'dart:math' as math;
-
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 
@@ -22,10 +20,36 @@ class _CameraPageState extends State<CameraPage> {
   bool _isCameraReady = false;
   String? _cameraError;
 
-  final math.Random _random = math.Random();
+  // CAMERA MODE
+  bool _isTranslateMode = false;
 
-  double _stickerX = 0.12;
-  double _stickerY = 0.30;
+  // Daftar ekspresi Nola
+  final List<String> _nolaImages = [
+    'images/husky_bingung.png',
+    'images/husky_bintang.png',
+    'images/husky_kacamata.png',
+    'images/husky_kaget.png',
+    'images/husky_malu.png',
+    'images/husky_marah.png',
+    'images/husky_mikir.png',
+    'images/husky_seneng.png',
+    'images/nola_seneng.png',
+    'images/husky_belakang.png',
+    'images/husky_diem.png',
+    'images/husky_tidur.png',
+  ];
+
+  int _currentImageIndex = 0;
+
+  final int _stickerCount = 5;
+
+  final List<Offset> _stickerPositions = [
+    const Offset(0.05, 0.15),
+    const Offset(0.68, 0.20),
+    const Offset(0.38, 0.38),
+    const Offset(0.08, 0.62),
+    const Offset(0.70, 0.65),
+  ];
 
   @override
   void initState() {
@@ -33,6 +57,7 @@ class _CameraPageState extends State<CameraPage> {
     _initializeCamera();
   }
 
+  // INITIALIZE CAMERA
   Future<void> _initializeCamera() async {
     try {
       final frontCamera = widget.cameras.firstWhere(
@@ -66,10 +91,20 @@ class _CameraPageState extends State<CameraPage> {
     }
   }
 
+  // CHANGE NOLA EXPRESSION
   void _changeStickerPosition() {
+    if (_isTranslateMode) return;
+
     setState(() {
-      _stickerX = 0.08 + _random.nextDouble() * 0.65;
-      _stickerY = 0.20 + _random.nextDouble() * 0.55;
+      _currentImageIndex =
+          (_currentImageIndex + 1) % _nolaImages.length;
+    });
+  }
+
+  // CHANGE CAMERA MODE
+  void _changeMode(bool translate) {
+    setState(() {
+      _isTranslateMode = translate;
     });
   }
 
@@ -121,44 +156,102 @@ class _CameraPageState extends State<CameraPage> {
                     child: _buildBackButton(),
                   ),
 
-                  // NOLA STICKER
-                  if (_isCameraReady)
-                    AnimatedPositioned(
-                      duration: const Duration(milliseconds: 450),
-                      curve: Curves.easeOutBack,
-                      left: screenWidth * _stickerX,
-                      top: screenHeight * _stickerY,
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 300),
-                        transitionBuilder: (child, animation) {
-                          return ScaleTransition(
-                            scale: animation,
-                            child: FadeTransition(
-                              opacity: animation,
-                              child: child,
+                  // MODE TOGGLE & CAMERA STATUS
+                  Positioned(
+                    top: 12,
+                    left: 76,
+                    right: 12,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _buildModeToggle(),
+                        ),
+                        const SizedBox(width: 8),
+                        _buildCameraStatus(),
+                      ],
+                    ),
+                  ),
+
+                  // NOLA STICKERS
+                  if (_isCameraReady && !_isTranslateMode)
+                    ...List.generate(_stickerCount, (index) {
+                      final position = _stickerPositions[index];
+
+                      return Positioned(
+                        left: screenWidth * position.dx,
+                        top: screenHeight * position.dy,
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 400),
+                          transitionBuilder: (child, animation) {
+                            return ScaleTransition(
+                              scale: animation,
+                              child: FadeTransition(
+                                opacity: animation,
+                                child: child,
+                              ),
+                            );
+                          },
+                          child: Image.asset(
+                            _nolaImages[_currentImageIndex],
+                            key: ValueKey(
+                              '${_currentImageIndex}_$index',
                             ),
-                          );
-                        },
-                        child: Image.asset(
-                          'assets/images/nola_happy.png',
-                          key: ValueKey(
-                            '${_stickerX}_${_stickerY}',
+                            width: 85,
+                            height: 85,
+                            fit: BoxFit.contain,
                           ),
-                          width: 100,
-                          height: 100,
-                          fit: BoxFit.contain,
+                        ),
+                      );
+                    }),
+
+                  // TRANSLATE MODE PLACEHOLDER
+                  if (_isTranslateMode)
+                    Center(
+                      child: Container(
+                        margin: const EdgeInsets.all(24),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 18,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.55),
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.12),
+                          ),
+                        ),
+                        child: const Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.translate,
+                              color: Colors.white,
+                              size: 32,
+                            ),
+                            SizedBox(height: 10),
+                            Text(
+                              'Translate Mode',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            SizedBox(height: 5),
+                            Text(
+                              'Mode penerjemah siap digunakan.',
+                              style: TextStyle(
+                                color: Colors.white70,
+                                fontSize: 12,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
                         ),
                       ),
                     ),
 
-                  // CAMERA STATUS
-                  Positioned(
-                    top: 18,
-                    right: 16,
-                    child: _buildCameraStatus(),
-                  ),
-
-                  // BOTTOM CONTROLS
+                  // BOTTOM CAMERA BUTTON
                   Positioned(
                     bottom: 28,
                     left: 0,
@@ -197,6 +290,7 @@ class _CameraPageState extends State<CameraPage> {
     );
   }
 
+  // CAMERA PREVIEW
   Widget _buildCameraPreview() {
     if (!_isCameraReady || _controller == null) {
       return const ColoredBox(
@@ -214,6 +308,7 @@ class _CameraPageState extends State<CameraPage> {
     );
   }
 
+  // BACK BUTTON
   Widget _buildBackButton() {
     return Material(
       color: Colors.black.withValues(alpha: 0.25),
@@ -229,6 +324,85 @@ class _CameraPageState extends State<CameraPage> {
     );
   }
 
+  // MODE TOGGLE
+  Widget _buildModeToggle() {
+    return Container(
+      height: 44,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.35),
+        borderRadius: BorderRadius.circular(30),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.15),
+        ),
+      ),
+      child: Row(
+        children: [
+          _buildModeItem(
+            title: 'Expression',
+            icon: Icons.emoji_emotions_outlined,
+            isSelected: !_isTranslateMode,
+            onTap: () => _changeMode(false),
+          ),
+          _buildModeItem(
+            title: 'Translate',
+            icon: Icons.translate,
+            isSelected: _isTranslateMode,
+            onTap: () => _changeMode(true),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // MODE ITEM
+  Widget _buildModeItem({
+    required String title,
+    required IconData icon,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeInOut,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: isSelected
+                ? Colors.white.withValues(alpha: 0.22)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(25),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                color: Colors.white,
+                size: 17,
+              ),
+              const SizedBox(width: 5),
+              Flexible(
+                child: Text(
+                  title,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // CAMERA STATUS
   Widget _buildCameraStatus() {
     return Container(
       padding: const EdgeInsets.symmetric(
@@ -264,9 +438,12 @@ class _CameraPageState extends State<CameraPage> {
     );
   }
 
+  // BOTTOM BUTTON
   Widget _buildStickerButton() {
     return GestureDetector(
-      onTap: _changeStickerPosition,
+      onTap: _isTranslateMode
+          ? null
+          : _changeStickerPosition,
       child: Container(
         width: 76,
         height: 76,

@@ -5,7 +5,7 @@ import '../home/home_screen.dart';
 import '../chatbot/chatbot_screen.dart';
 import '../tryout/tryout_screen.dart';
 import '../profile/profile_screen.dart';
-import '../camera/camera_ai_screen.dart';
+import '../camera/camera_page.dart';
 
 import '../../widgets/bottom_navbar.dart';
 
