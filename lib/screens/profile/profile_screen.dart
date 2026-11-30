@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'edit_profile_screen.dart';
+import 'settings_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -21,7 +22,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String email = 'bulan@example.com';
   String bio = 'Belajar Inggris biar bisa kuliah di luar negeri.';
 
-  // FUNGSI EDIT PROFILE
+  // EDIT PROFILE
   Future<void> _openEditProfile() async {
     final result = await Navigator.push<Map<String, String>>(
       context,
@@ -45,6 +46,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
+  // OPEN SETTINGS
+  void _openSettings() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const SettingsScreen(),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -54,7 +65,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFF6F8FC), Color(0xFF252B38)],
+            colors: [
+              Color(0xFFF6F8FC),
+              Color(0xFF252B38),
+            ],
           ),
         ),
         child: SafeArea(
@@ -62,6 +76,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
             child: Column(
               children: [
+
                 // HEADER
                 Row(
                   children: [
@@ -73,7 +88,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         color: ProfileScreen.mutedColor,
                       ),
                     ),
+
                     const Spacer(),
+
                     const Column(
                       children: [
                         Text(
@@ -95,6 +112,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ],
                     ),
+
                     const Spacer(),
                     const SizedBox(width: 48),
                   ],
@@ -122,7 +140,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           children: [
                             Text(
                               name,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: ProfileScreen.textColor,
                                 fontSize: 15,
                                 fontFamily: 'Poppins',
@@ -134,7 +152,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                             Text(
                               email,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: ProfileScreen.mutedColor,
                                 fontSize: 11,
                                 fontFamily: 'Poppins',
@@ -281,17 +299,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                 const SizedBox(height: 16),
 
-                // MENU
+                // SETTINGS
                 _buildMenuItem(
                   icon: Icons.settings_rounded,
                   iconBackground: const Color(0xFFEAE7FF),
                   title: 'Settings',
                   subtitle: 'Sound, notifications, app preferences',
-                  onTap: () {},
+                  onTap: _openSettings,
                 ),
 
                 const SizedBox(height: 10),
 
+                // NOTIFICATIONS
                 _buildMenuItem(
                   icon: Icons.notifications_active_rounded,
                   iconBackground: const Color(0xFFDFF5EA),
@@ -302,6 +321,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                 const SizedBox(height: 10),
 
+                // HELP & SUPPORT
                 _buildMenuItem(
                   icon: Icons.headset_mic_rounded,
                   iconBackground: const Color(0xFFDFF5EA),
@@ -396,7 +416,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               color: Colors.white,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: iconColor, size: 21),
+            child: Icon(
+              icon,
+              color: iconColor,
+              size: 21,
+            ),
           ),
 
           const SizedBox(height: 5),
@@ -435,6 +459,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required VoidCallback onTap,
   }) {
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
         width: double.infinity,
@@ -453,7 +478,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 color: iconBackground,
                 borderRadius: BorderRadius.circular(9),
               ),
-              child: Icon(icon, color: ProfileScreen.mutedColor, size: 20),
+              child: Icon(
+                icon,
+                color: ProfileScreen.mutedColor,
+                size: 20,
+              ),
             ),
 
             const SizedBox(width: 12),
@@ -472,6 +501,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
+
                   Text(
                     subtitle,
                     style: const TextStyle(
