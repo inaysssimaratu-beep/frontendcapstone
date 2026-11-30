@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import '../../models/vocabulary.dart';
 
 // Data dummy vocabulary
@@ -60,6 +59,7 @@ const List<Vocabulary> dummyVocabularies = [
     id: 7,
     categoryId: 3,
     word: 'Delicious',
+    partOfSpeech: 'adjective',
     translation: 'Lezat',
     pronunciation: '/dɪˈlɪʃ.əs/',
     example: 'This food is delicious.',
@@ -124,6 +124,3 @@ const List<Vocabulary> dummyVocabularies = [
   ),
 ];
 
-// Pengelola favorit sementara
-final ValueNotifier<Set<int>> favoriteVocabularyIds =
-    ValueNotifier<Set<int>>({});

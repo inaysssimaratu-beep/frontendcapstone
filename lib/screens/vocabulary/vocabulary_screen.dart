@@ -1,13 +1,19 @@
 
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../models/vocabulary_category.dart';
 import '../../models/vocabulary.dart';
+import '../../models/vocabulary_drawer.dart';
+
 import '../../data/dummy/dummy_categories.dart';
 import '../../data/dummy/dummy_vocabularies.dart';
+import '../../data/repositories/vocabulary_repository.dart';
+
 import 'all_category_screen.dart';
 import 'category_detail_screen.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'vocabulary_drawer_detail_screen.dart';
+import 'vocabulary_drawer_actions.dart';
 
 class VocabularyScreen extends StatefulWidget {
   const VocabularyScreen({super.key});
@@ -17,13 +23,23 @@ class VocabularyScreen extends StatefulWidget {
 }
 
 class _VocabularyScreenState extends State<VocabularyScreen> {
-  final TextEditingController searchController = TextEditingController();
+  final TextEditingController searchController =
+      TextEditingController();
+
+  final VocabularyRepository repository =
+      VocabularyRepository.instance;
 
   String searchQuery = '';
 
   final Color textColor = const Color(0xFF202B45);
   final Color mutedColor = const Color(0xFF64748B);
   final Color borderColor = const Color(0xFFD9E0EF);
+
+  @override
+  void initState() {
+    super.initState();
+    repository.initialize();
+  }
 
   List<VocabularyCategory> get filteredCategories {
     if (searchQuery.isEmpty) return dummyCategories;
@@ -50,6 +66,7 @@ class _VocabularyScreenState extends State<VocabularyScreen> {
     super.dispose();
   }
 
+  // OPEN CATEGORY
   void openCategory(VocabularyCategory category) {
     Navigator.push(
       context,
@@ -59,6 +76,65 @@ class _VocabularyScreenState extends State<VocabularyScreen> {
     );
   }
 
+  // OPEN DRAWER
+  void openDrawer(VocabularyDrawer drawer) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => VocabularyDrawerDetailScreen(
+          drawerId: drawer.id,
+        ),
+      ),
+    );
+  }
+
+  // CREATE DRAWER
+  Future<void> createDrawer() async {
+    final target = await showDialog<int>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Buat laci hafalan'),
+          content: const Text(
+            'Pilih target jumlah kata untuk laci baru.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () =>
+                  Navigator.pop(dialogContext, 10),
+              child: const Text('10 kata'),
+            ),
+            TextButton(
+              onPressed: () =>
+                  Navigator.pop(dialogContext, 20),
+              child: const Text('20 kata'),
+            ),
+            TextButton(
+              onPressed: () =>
+                  Navigator.pop(dialogContext, 30),
+              child: const Text('30 kata'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (target == null || !mounted) return;
+
+    try {
+      await repository.createDrawer(target);
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(error.toString()),
+          ),
+        );
+      }
+    }
+  }
+
+  // CATEGORY ICON
   IconData categoryIcon(String icon) {
     switch (icon) {
       case 'daily_life':
@@ -90,6 +166,7 @@ class _VocabularyScreenState extends State<VocabularyScreen> {
     }
   }
 
+  // CATEGORY COLOR
   Color categoryColor(int index) {
     const colors = [
       Color(0xFFEAE7FF),
@@ -354,29 +431,93 @@ class _VocabularyScreenState extends State<VocabularyScreen> {
                             ),
                           ),
 
-                          // VOCABULARY LIST
+                          // DRAWER COLLECTION / SEARCH RESULTS
                           Positioned(
                             left: 19 * scale,
                             top: 424 * scale,
                             width: 364 * scale,
                             height: 270 * scale,
-                            child: ListView.builder(
-                              padding: EdgeInsets.zero,
-                              itemCount: vocabularies.length,
-                              itemBuilder: (context, index) {
-                                final vocabulary = vocabularies[index];
+                            child: searchQuery.isNotEmpty
+                                ? ListView.builder(
+                                    padding: EdgeInsets.zero,
+                                    itemCount: vocabularies.length,
+                                    itemBuilder: (context, index) {
+                                      final vocabulary =
+                                          vocabularies[index];
 
-                                return Padding(
-                                  padding: EdgeInsets.only(
-                                    bottom: 7 * scale,
+                                      return Padding(
+                                        padding: EdgeInsets.only(
+                                          bottom: 7 * scale,
+                                        ),
+                                        child: VocabularyListCard(
+                                          vocabulary: vocabulary,
+                                          scale: scale,
+                                        ),
+                                      );
+                                    },
+                                  )
+                                : ValueListenableBuilder<
+                                    List<VocabularyDrawer>>(
+                                    valueListenable: repository.drawers,
+                                    builder: (context, drawers, child) {
+                                      final ordered = List<
+                                          VocabularyDrawer>.from(drawers)
+                                        ..sort((a, b) {
+                                          if (a.isCompleted !=
+                                              b.isCompleted) {
+                                            return a.isCompleted ? 1 : -1;
+                                          }
+
+                                          return a.id.compareTo(b.id);
+                                        });
+
+                                      final hasActive = ordered.any(
+                                        (drawer) => !drawer.isCompleted,
+                                      );
+
+                                      final showCreate = !hasActive;
+
+                                      final itemCount = ordered.length +
+                                          (showCreate ? 1 : 0);
+
+                                      return ListView.builder(
+                                        padding: EdgeInsets.zero,
+                                        itemCount: itemCount,
+                                        itemBuilder: (context, index) {
+                                          if (showCreate && index == 0) {
+                                            return Padding(
+                                              padding: EdgeInsets.only(
+                                                bottom: 7 * scale,
+                                              ),
+                                              child: _CreateDrawerCard(
+                                                scale: scale,
+                                                onTap: () =>
+                                                    createDrawer(),
+                                              ),
+                                            );
+                                          }
+
+                                          final drawerIndex =
+                                              showCreate ? index - 1 : index;
+
+                                          final drawer =
+                                              ordered[drawerIndex];
+
+                                          return Padding(
+                                            padding: EdgeInsets.only(
+                                              bottom: 7 * scale,
+                                            ),
+                                            child: _DrawerSummaryCard(
+                                              drawer: drawer,
+                                              scale: scale,
+                                              onTap: () =>
+                                                  openDrawer(drawer),
+                                            ),
+                                          );
+                                        },
+                                      );
+                                    },
                                   ),
-                                  child: VocabularyListCard(
-                                    vocabulary: vocabulary,
-                                    scale: scale,
-                                  ),
-                                );
-                              },
-                            ),
                           ),
                         ],
                       ),
@@ -392,6 +533,7 @@ class _VocabularyScreenState extends State<VocabularyScreen> {
   }
 }
 
+// VOCABULARY CARD
 class VocabularyListCard extends StatelessWidget {
   final Vocabulary vocabulary;
   final double scale;
@@ -453,7 +595,7 @@ class VocabularyListCard extends StatelessWidget {
             left: 14 * scale,
             top: 31 * scale,
             child: Text(
-              '[noun]',
+              '[${vocabulary.partOfSpeech}]',
               style: TextStyle(
                 color: const Color(0xFF64748B),
                 fontSize: 7 * scale,
@@ -474,11 +616,13 @@ class VocabularyListCard extends StatelessWidget {
             ),
           ),
 
+          // LOVE / DRAWER ACTION
           Positioned(
             right: 12 * scale,
             top: 15 * scale,
             child: ValueListenableBuilder<Set<int>>(
-              valueListenable: favoriteVocabularyIds,
+              valueListenable:
+                  VocabularyRepository.instance.favoriteVocabularyIds,
               builder: (context, favorites, child) {
                 final isFavorite =
                     favorites.contains(vocabulary.id);
@@ -486,15 +630,10 @@ class VocabularyListCard extends StatelessWidget {
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () {
-                    final updated = Set<int>.from(favorites);
-
-                    if (isFavorite) {
-                      updated.remove(vocabulary.id);
-                    } else {
-                      updated.add(vocabulary.id);
-                    }
-
-                    favoriteVocabularyIds.value = updated;
+                    toggleVocabularyInDrawer(
+                      context,
+                      vocabulary.id,
+                    );
                   },
                   child: Icon(
                     isFavorite
@@ -508,6 +647,181 @@ class VocabularyListCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+// CREATE DRAWER CARD
+class _CreateDrawerCard extends StatelessWidget {
+  final double scale;
+  final VoidCallback onTap;
+
+  const _CreateDrawerCard({
+    required this.scale,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 364 * scale,
+        height: 59.5 * scale,
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+            colors: [
+              Color(0xFF929BA8),
+              Color(0xFF393D42),
+            ],
+          ),
+          border: Border.all(
+            color: const Color(0xFFD9E0EF),
+            width: 0.8,
+          ),
+          borderRadius: BorderRadius.circular(16 * scale),
+        ),
+        child: Row(
+          children: [
+            SizedBox(width: 14 * scale),
+            Icon(
+              Icons.create_new_folder_outlined,
+              color: const Color(0xFF202B45),
+              size: 22 * scale,
+            ),
+            SizedBox(width: 10 * scale),
+            Text(
+              'Buat laci hafalan',
+              style: TextStyle(
+                color: const Color(0xFF202B45),
+                fontSize: 12 * scale,
+                fontFamily: 'Poppins',
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const Spacer(),
+            Icon(
+              Icons.add_circle_outline,
+              color: const Color(0xFF202B45),
+              size: 19 * scale,
+            ),
+            SizedBox(width: 12 * scale),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// DRAWER SUMMARY CARD
+class _DrawerSummaryCard extends StatelessWidget {
+  final VocabularyDrawer drawer;
+  final double scale;
+  final VoidCallback onTap;
+
+  const _DrawerSummaryCard({
+    required this.drawer,
+    required this.scale,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 364 * scale,
+        height: 59.5 * scale,
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+            colors: [
+              Color(0xFF929BA8),
+              Color(0xFF393D42),
+            ],
+          ),
+          border: Border.all(
+            color: const Color(0xFFD9E0EF),
+            width: 0.8,
+          ),
+          borderRadius: BorderRadius.circular(16 * scale),
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: 13 * scale,
+          ),
+          child: Row(
+            children: [
+              Icon(
+                drawer.isCompleted
+                    ? Icons.folder_special_outlined
+                    : Icons.folder_open_outlined,
+                color: const Color(0xFF202B45),
+                size: 21 * scale,
+              ),
+              SizedBox(width: 9 * scale),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      drawer.isCompleted
+                          ? '${drawer.name} • ${drawer.count} kata • Selesai'
+                          : drawer.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: const Color(0xFF202B45),
+                        fontSize: 10.5 * scale,
+                        fontFamily: 'Poppins',
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+
+                    if (!drawer.isCompleted) ...[
+                      SizedBox(height: 3 * scale),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: LinearProgressIndicator(
+                                value: drawer.progress,
+                                minHeight: 4 * scale,
+                                backgroundColor:
+                                    const Color(0xFFD9E0EF),
+                                color: const Color(0xFF5268D9),
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 7 * scale),
+                          Text(
+                            '${drawer.count} / ${drawer.target}',
+                            style: TextStyle(
+                              color: const Color(0xFF202B45),
+                              fontSize: 8 * scale,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              SizedBox(width: 5 * scale),
+              Icon(
+                Icons.chevron_right,
+                color: const Color(0xFF202B45),
+                size: 18 * scale,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

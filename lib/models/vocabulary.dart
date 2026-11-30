@@ -5,6 +5,7 @@ class Vocabulary {
   final String translation;
   final String pronunciation;
   final String example;
+  final String partOfSpeech;
 
   const Vocabulary({
     required this.id,
@@ -13,5 +14,6 @@ class Vocabulary {
     required this.translation,
     required this.pronunciation,
     required this.example,
+    this.partOfSpeech = 'noun',
   });
 }

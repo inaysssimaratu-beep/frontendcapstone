@@ -2,7 +2,10 @@
 import 'package:flutter/material.dart';
 
 import '../../models/vocabulary_category.dart';
+import '../../models/vocabulary.dart';
 import '../../data/dummy/dummy_vocabularies.dart';
+import '../../data/repositories/vocabulary_repository.dart';
+import 'vocabulary_drawer_actions.dart';
 
 class CategoryDetailScreen extends StatefulWidget {
   final VocabularyCategory category;
@@ -17,10 +20,19 @@ class CategoryDetailScreen extends StatefulWidget {
   static const Color borderColor = Color(0xFFD9E0EF);
 
   @override
-  State<CategoryDetailScreen> createState() => _CategoryDetailScreenState();
+  State<CategoryDetailScreen> createState() =>
+      _CategoryDetailScreenState();
 }
 
-class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
+class _CategoryDetailScreenState
+    extends State<CategoryDetailScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+    VocabularyRepository.instance.initialize();
+  }
+
   @override
   Widget build(BuildContext context) {
     final vocabularies = dummyVocabularies
@@ -44,7 +56,7 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
           ),
           child: Column(
             children: [
-              // Header
+              // HEADER
               SizedBox(
                 height: 65,
                 child: Stack(
@@ -79,7 +91,7 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
                 ),
               ),
 
-              // Vocabulary List
+              // VOCABULARY LIST
               Expanded(
                 child: vocabularies.isEmpty
                     ? const Center(
@@ -104,7 +116,9 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
                           final vocabulary = vocabularies[index];
 
                           return Padding(
-                            padding: const EdgeInsets.only(bottom: 8.5),
+                            padding: const EdgeInsets.only(
+                              bottom: 8.5,
+                            ),
                             child: VocabularyDetailCard(
                               vocabulary: vocabulary,
                             ),
@@ -121,7 +135,7 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
 }
 
 class VocabularyDetailCard extends StatelessWidget {
-  final dynamic vocabulary;
+  final Vocabulary vocabulary;
 
   const VocabularyDetailCard({
     super.key,
@@ -151,10 +165,10 @@ class VocabularyDetailCard extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // Word
+          // WORD
           Positioned(
             left: 14,
-            top: 10,
+            top: 7,
             child: Text(
               vocabulary.word,
               style: const TextStyle(
@@ -167,10 +181,10 @@ class VocabularyDetailCard extends StatelessWidget {
             ),
           ),
 
-          // Pronunciation
+          // PRONUNCIATION
           Positioned(
             left: 14,
-            top: 30,
+            top: 24,
             child: Text(
               vocabulary.pronunciation,
               style: const TextStyle(
@@ -183,43 +197,54 @@ class VocabularyDetailCard extends StatelessWidget {
             ),
           ),
 
-          // Translation
+          // PART OF SPEECH
           Positioned(
             left: 14,
-            top: 42,
+            top: 35,
             child: Text(
-              vocabulary.translation,
+              '[${vocabulary.partOfSpeech}]',
               style: const TextStyle(
-                color: Color(0xFF202B45),
-                fontSize: 11,
-                fontFamily: 'Poppins',
-                fontWeight: FontWeight.w500,
-                height: 1.27,
+                color: Color(0xFF64748B),
+                fontSize: 7,
+                fontFamily: 'Inter',
+                fontWeight: FontWeight.w400,
               ),
             ),
           ),
 
-          // Favorite
+          // TRANSLATION
+          Positioned(
+            left: 14,
+            top: 46,
+            child: Text(
+              vocabulary.translation,
+              style: const TextStyle(
+                color: Color(0xFF202B45),
+                fontSize: 10,
+                fontFamily: 'Poppins',
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+
+          // FAVORITE / VOCABULARY DRAWER
           Positioned(
             right: 12,
             top: 20,
             child: ValueListenableBuilder<Set<int>>(
-              valueListenable: favoriteVocabularyIds,
+              valueListenable:
+                  VocabularyRepository.instance.favoriteVocabularyIds,
               builder: (context, favorites, child) {
                 final isFavorite =
                     favorites.contains(vocabulary.id);
 
                 return GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: () {
-                    final updated = Set<int>.from(favorites);
-
-                    if (isFavorite) {
-                      updated.remove(vocabulary.id);
-                    } else {
-                      updated.add(vocabulary.id);
-                    }
-
-                    favoriteVocabularyIds.value = updated;
+                    toggleVocabularyInDrawer(
+                      context,
+                      vocabulary.id,
+                    );
                   },
                   child: Icon(
                     isFavorite
