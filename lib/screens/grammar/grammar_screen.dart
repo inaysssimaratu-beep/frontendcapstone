@@ -1,12 +1,13 @@
 
+import 'dart:ui';
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme_controller.dart';
 import '../../models/grammar_lesson.dart';
 import '../../models/grammar_level.dart';
 import '../../data/dummy/dummy_grammar.dart';
 import '../../data/repositories/grammar_repository.dart';
 import 'level_detail_screen.dart';
-
 
 class GrammarScreen extends StatefulWidget {
   const GrammarScreen({super.key});
@@ -16,16 +17,12 @@ class GrammarScreen extends StatefulWidget {
 }
 
 class _GrammarScreenState extends State<GrammarScreen> {
-  static const Color textColor = Color(0xFF202B45);
-  static const Color mutedColor = Color(0xFF64748B);
   static const Color primaryColor = Color(0xFF0593C6);
 
   final GrammarRepository repository = DummyGrammarRepository();
-
   final Set<String> completedIds = {};
 
   late Future<List<GrammarLevel>> levelsFuture;
-
   List<GrammarLesson> journeyLessons = [];
 
   @override
@@ -79,99 +76,169 @@ class _GrammarScreenState extends State<GrammarScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFF6F8FC),
-              Color(0xFF252B38),
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              _buildHeader(),
-              Expanded(
-                child: FutureBuilder<List<GrammarLevel>>(
-                  future: levelsFuture,
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState ==
-                        ConnectionState.waiting) {
-                      return const Center(
-                        child: CircularProgressIndicator(),
-                      );
-                    }
+    final controller = AppThemeController.instance;
 
-                    if (snapshot.hasError) {
-                      return Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(
-                                Icons.error_outline,
-                                color: Colors.white,
-                                size: 36,
-                              ),
-                              const SizedBox(height: 12),
-                              const Text(
-                                'Gagal memuat Grammar Journey.',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontFamily: 'Poppins',
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              ElevatedButton(
-                                onPressed: () {
-                                  setState(() {
-                                    levelsFuture =
-                                        repository.getLevels();
-                                  });
-                                },
-                                child: const Text('Coba Lagi'),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    }
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, child) {
+        final isLight = controller.themeMode == ThemeMode.light;
 
-                    final levels = snapshot.data ?? [];
+        // TEXT COLORS
+        final textColor = isLight
+            ? const Color(0xFF1A1A1A)
+            : const Color(0xFF202B45);
 
-                    journeyLessons = createJourneyLessons(levels);
+        final mutedColor = isLight
+            ? const Color(0xFF696969)
+            : const Color(0xFF64748B);
 
-                    if (journeyLessons.isEmpty) {
-                      return const Center(
-                        child: Text(
-                          'Belum ada level tersedia.',
-                          style: TextStyle(color: Colors.white),
-                        ),
-                      );
-                    }
+        // BACKGROUND
+        final backgroundColors = isLight
+            ? const [
+                Color(0xFF0593C6),
+                Color(0xFFFCFFFF),
+              ]
+            : const [
+                Color(0xFFF6F8FC),
+                Color(0xFF252B38),
+              ];
 
-                    return SingleChildScrollView(
-                      padding: const EdgeInsets.only(bottom: 30),
-                      child: _buildTimeline(),
-                    );
-                  },
-                ),
+        // GLASS COLORS
+        final cardColor = isLight
+            ? const Color(0x66B8C1CD)
+            : Colors.white.withValues(alpha: 0.10);
+
+        final borderColor = isLight
+            ? Colors.white.withValues(alpha: 0.75)
+            : const Color(0xFFD9E0EF);
+
+        final activeBorderColor = isLight
+            ? primaryColor
+            : const Color(0xFFEAE7FF);
+
+        final timelineColor = isLight
+            ? Colors.white.withValues(alpha: 0.75)
+            : const Color(0xFFD9E0EF);
+
+        return Scaffold(
+          backgroundColor: backgroundColors.last,
+          body: Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: backgroundColors,
               ),
-            ],
+            ),
+            child: SafeArea(
+              child: Column(
+                children: [
+                  _buildHeader(
+                    textColor: textColor,
+                    mutedColor: mutedColor,
+                  ),
+
+                  Expanded(
+                    child: FutureBuilder<List<GrammarLevel>>(
+                      future: levelsFuture,
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
+                          return Center(
+                            child: CircularProgressIndicator(
+                              color: primaryColor,
+                            ),
+                          );
+                        }
+
+                        if (snapshot.hasError) {
+                          return Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.error_outline,
+                                    color: isLight
+                                        ? primaryColor
+                                        : Colors.white,
+                                    size: 36,
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    'Gagal memuat Grammar Journey.',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: textColor,
+                                      fontFamily: 'Poppins',
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  ElevatedButton(
+                                    onPressed: () {
+                                      setState(() {
+                                        levelsFuture =
+                                            repository.getLevels();
+                                      });
+                                    },
+                                    child: const Text('Coba Lagi'),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        }
+
+                        final levels = snapshot.data ?? [];
+
+                        journeyLessons =
+                            createJourneyLessons(levels);
+
+                        if (journeyLessons.isEmpty) {
+                          return Center(
+                            child: Text(
+                              'Belum ada level tersedia.',
+                              style: TextStyle(
+                                color: textColor,
+                                fontFamily: 'Poppins',
+                              ),
+                            ),
+                          );
+                        }
+
+                        return SingleChildScrollView(
+                          padding: const EdgeInsets.only(
+                            bottom: 30,
+                          ),
+                          child: _buildTimeline(
+                            isLight: isLight,
+                            textColor: textColor,
+                            mutedColor: mutedColor,
+                            cardColor: cardColor,
+                            borderColor: borderColor,
+                            activeBorderColor: activeBorderColor,
+                            timelineColor: timelineColor,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
-  Widget _buildHeader() {
+  // HEADER
+  Widget _buildHeader({
+    required Color textColor,
+    required Color mutedColor,
+  }) {
     return SizedBox(
       height: 97,
       child: Stack(
@@ -181,14 +248,15 @@ class _GrammarScreenState extends State<GrammarScreen> {
             top: 5,
             child: GestureDetector(
               onTap: () => Navigator.maybePop(context),
-              child: const Icon(
+              child: Icon(
                 Icons.arrow_back_ios_new_rounded,
                 size: 19,
                 color: textColor,
               ),
             ),
           ),
-          const Positioned(
+
+          Positioned(
             left: 48,
             top: 2,
             child: Text(
@@ -201,7 +269,8 @@ class _GrammarScreenState extends State<GrammarScreen> {
               ),
             ),
           ),
-          const Positioned(
+
+          Positioned(
             left: 48,
             top: 38,
             child: Text(
@@ -219,7 +288,16 @@ class _GrammarScreenState extends State<GrammarScreen> {
     );
   }
 
-  Widget _buildTimeline() {
+  // GRAMMAR TIMELINE
+  Widget _buildTimeline({
+    required bool isLight,
+    required Color textColor,
+    required Color mutedColor,
+    required Color cardColor,
+    required Color borderColor,
+    required Color activeBorderColor,
+    required Color timelineColor,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 22),
       child: Stack(
@@ -230,15 +308,22 @@ class _GrammarScreenState extends State<GrammarScreen> {
             bottom: 0,
             child: Container(
               width: 1.2,
-              color: const Color(0xFFD9E0EF),
+              color: timelineColor,
             ),
           ),
+
           Column(
             children: [
               for (int i = 0; i < journeyLessons.length; i++)
                 _buildLessonItem(
                   journeyLessons[i],
                   i,
+                  isLight: isLight,
+                  textColor: textColor,
+                  mutedColor: mutedColor,
+                  cardColor: cardColor,
+                  borderColor: borderColor,
+                  activeBorderColor: activeBorderColor,
                 ),
             ],
           ),
@@ -247,10 +332,17 @@ class _GrammarScreenState extends State<GrammarScreen> {
     );
   }
 
+  // LESSON ITEM
   Widget _buildLessonItem(
     GrammarLesson lesson,
-    int index,
-  ) {
+    int index, {
+    required bool isLight,
+    required Color textColor,
+    required Color mutedColor,
+    required Color cardColor,
+    required Color borderColor,
+    required Color activeBorderColor,
+  }) {
     final status = getGrammarLessonStatus(
       lesson: lesson,
       lessons: journeyLessons,
@@ -277,10 +369,17 @@ class _GrammarScreenState extends State<GrammarScreen> {
                 ),
               ),
             ),
+
             Expanded(
               child: _buildLessonCard(
                 lesson: lesson,
                 status: status,
+                isLight: isLight,
+                textColor: textColor,
+                mutedColor: mutedColor,
+                cardColor: cardColor,
+                borderColor: borderColor,
+                activeBorderColor: activeBorderColor,
               ),
             ),
           ],
@@ -289,6 +388,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
     );
   }
 
+  // STATUS INDICATOR
   Widget _buildStatusIndicator(
     GrammarLessonStatus status,
   ) {
@@ -332,9 +432,16 @@ class _GrammarScreenState extends State<GrammarScreen> {
     );
   }
 
+  // LESSON CARD
   Widget _buildLessonCard({
     required GrammarLesson lesson,
     required GrammarLessonStatus status,
+    required bool isLight,
+    required Color textColor,
+    required Color mutedColor,
+    required Color cardColor,
+    required Color borderColor,
+    required Color activeBorderColor,
   }) {
     final isCurrent = status == GrammarLessonStatus.current;
     final isCompleted = status == GrammarLessonStatus.completed;
@@ -344,140 +451,161 @@ class _GrammarScreenState extends State<GrammarScreen> {
         ) ??
         1;
 
-    return GestureDetector(
-      onTap: isCurrent ? () => startLesson(lesson) : null,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        height: 112,
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.10),
-          border: Border.all(
-            color: isCurrent
-                ? const Color(0xFFEAE7FF)
-                : const Color(0xFFD9E0EF),
-            width: isCurrent ? 1.5 : 0.8,
+    final card = AnimatedContainer(
+      duration: const Duration(milliseconds: 250),
+      height: 112,
+      decoration: BoxDecoration(
+        color: cardColor,
+        border: Border.all(
+          color: isCurrent
+              ? activeBorderColor
+              : borderColor,
+          width: isCurrent ? 1.5 : 0.8,
+        ),
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x08202B45),
+            blurRadius: 5,
+            offset: Offset(0, 2),
           ),
-          borderRadius: BorderRadius.circular(8),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x08202B45),
-              blurRadius: 5,
-              offset: Offset(0, 2),
+        ],
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            left: 10,
+            top: 11,
+            child: _buildLessonIcon(
+              levelNumber,
+              isCurrent: isCurrent,
+              isCompleted: isCompleted,
+              isLight: isLight,
+              mutedColor: mutedColor,
             ),
-          ],
-        ),
-        child: Stack(
-          children: [
-            Positioned(
-              left: 10,
-              top: 11,
-              child: _buildLessonIcon(
-                levelNumber,
-                isCurrent: isCurrent,
-                isCompleted: isCompleted,
+          ),
+
+          Positioned(
+            left: 60,
+            top: 10,
+            right: isCurrent ? 100 : 8,
+            child: Text(
+              lesson.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: textColor,
+                fontSize: 14,
+                fontFamily: 'Poppins',
+                fontWeight: FontWeight.w700,
               ),
             ),
-            Positioned(
-              left: 60,
-              top: 10,
-              right: isCurrent ? 100 : 8,
-              child: Text(
-                lesson.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: textColor,
-                  fontSize: 14,
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w700,
-                ),
+          ),
+
+          Positioned(
+            left: 60,
+            top: 34,
+            right: 8,
+            child: Text(
+              lesson.description,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: mutedColor,
+                fontSize: 11.5,
+                fontFamily: 'Poppins',
+                fontWeight: FontWeight.w400,
+                height: 1.3,
               ),
             ),
+          ),
+
+          if (isCurrent) ...[
             Positioned(
-              left: 60,
-              top: 34,
               right: 8,
-              child: Text(
-                lesson.description,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: mutedColor,
-                  fontSize: 11.5,
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w400,
-                  height: 1.3,
+              top: 10,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 7,
+                  vertical: 3,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEAE7FF),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Text(
+                  'Current Lesson',
+                  style: TextStyle(
+                    color: Color(0xFF3457D5),
+                    fontSize: 9,
+                    fontFamily: 'Poppins',
+                  ),
                 ),
               ),
             ),
-            if (isCurrent) ...[
-              Positioned(
-                right: 8,
-                top: 10,
+
+            Positioned(
+              left: 60,
+              bottom: 8,
+              child: GestureDetector(
+                onTap: () => startLesson(lesson),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 7,
-                    vertical: 3,
-                  ),
+                  width: 122,
+                  height: 27,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEAE7FF),
-                    borderRadius: BorderRadius.circular(12),
+                    color: const Color(0x890593C6),
+                    borderRadius: BorderRadius.circular(24),
                   ),
-                  child: const Text(
-                    'Current Lesson',
-                    style: TextStyle(
-                      color: Color(0xFF3457D5),
-                      fontSize: 9,
-                      fontFamily: 'Poppins',
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 60,
-                bottom: 8,
-                child: GestureDetector(
-                  onTap: () => startLesson(lesson),
-                  child: Container(
-                    width: 122,
-                    height: 27,
-                    decoration: BoxDecoration(
-                      color: const Color(0x890593C6),
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    child: const Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Start Lesson',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontFamily: 'Poppins',
-                          ),
-                        ),
-                        SizedBox(width: 7),
-                        Icon(
-                          Icons.arrow_forward_ios_rounded,
-                          size: 11,
+                  child: const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Start Lesson',
+                        style: TextStyle(
                           color: Colors.white,
+                          fontSize: 10,
+                          fontFamily: 'Poppins',
                         ),
-                      ],
-                    ),
+                      ),
+                      SizedBox(width: 7),
+                      Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        size: 11,
+                        color: Colors.white,
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ],
+            ),
           ],
+        ],
+      ),
+    );
+
+    // Glass blur hanya untuk Light Mode.
+    // Dark Mode mempertahankan tampilan sebelumnya.
+    if (!isLight) return card;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: 12,
+          sigmaY: 12,
         ),
+        child: card,
       ),
     );
   }
 
+  // LESSON ICON
   Widget _buildLessonIcon(
     int levelNumber, {
     required bool isCurrent,
     required bool isCompleted,
+    required bool isLight,
+    required Color mutedColor,
   }) {
     return Container(
       width: 38,
@@ -485,16 +613,16 @@ class _GrammarScreenState extends State<GrammarScreen> {
       decoration: BoxDecoration(
         color: isCurrent
             ? const Color(0xFFEAE7FF)
-            : const Color(0xFFF6F8FC),
+            : isLight
+                ? Colors.white.withValues(alpha: 0.55)
+                : const Color(0xFFF6F8FC),
         borderRadius: BorderRadius.circular(7),
       ),
       alignment: Alignment.center,
       child: Text(
         '#$levelNumber',
         style: TextStyle(
-          color: isCompleted
-              ? primaryColor
-              : const Color(0xFF64748B),
+          color: isCompleted ? primaryColor : mutedColor,
           fontSize: 14,
           fontFamily: 'Poppins',
           fontWeight: FontWeight.w700,

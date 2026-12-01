@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme_controller.dart';
 import '../vocabulary/vocabulary_screen.dart';
 import '../grammar/grammar_screen.dart';
 import '../speaking/speaking_screen.dart';
@@ -8,7 +9,52 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
+    final controller = AppThemeController.instance;
+
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, child) {
+        final bool isLight = controller.themeMode == ThemeMode.light;
+
+        // Light Mode mengikuti gradient dari desain Figma.
+        // Dark Mode mempertahankan gradient asli aplikasi.
+        final LinearGradient backgroundGradient = isLight
+            ? const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xFF0593C6),
+                  Color(0xFFFCFFFF),
+                ],
+              )
+            : const LinearGradient(
+                begin: Alignment(0.50, 0.0),
+                end: Alignment(0.50, 1.0),
+                colors: [
+                  Color.fromARGB(255, 235, 235, 235),
+                  Color.fromARGB(255, 128, 127, 127),
+                  Color.fromARGB(255, 62, 65, 68),
+                  Color.fromARGB(255, 22, 26, 33),
+                ],
+                stops: [
+                  0.0,
+                  0.22,
+                  0.72,
+                  1.0,
+                ],
+              );
+
+        // Warna glass pada area utama.
+        // Nilai Dark Mode sengaja dipertahankan dari kode sebelumnya.
+        final Color heroBackgroundColor = isLight
+            ? const Color(0x33252B38)
+            : const Color.fromARGB(51, 88, 95, 112);
+
+        final Color heroCardColor = isLight
+            ? const Color(0x66B8C1CD)
+            : const Color.fromARGB(80, 98, 107, 118);
+
+        return LayoutBuilder(
       builder: (context, constraints) {
         final double scale = constraints.maxWidth / 402;        
 
@@ -18,23 +64,8 @@ class HomeScreen extends StatelessWidget {
                   children: [
                     Positioned.fill(
                       child: DecoratedBox(
-                        decoration: const BoxDecoration(
-                          gradient: const LinearGradient(
-                            begin: Alignment(0.50, 0.0),
-                            end: Alignment(0.50, 1.0),
-                            colors: [
-                              Color.fromARGB(255, 235, 235, 235),
-                              Color.fromARGB(255, 128, 127, 127),
-                              Color.fromARGB(255, 62, 65, 68),
-                              Color.fromARGB(255, 22, 26, 33),
-                            ],
-                            stops: [
-                              0.0,
-                              0.22,
-                              0.72,
-                              1.0,
-                            ],
-                          ),
+                        decoration: BoxDecoration(
+                          gradient: backgroundGradient,
                         ),
                       ),
                     ),
@@ -96,7 +127,7 @@ class HomeScreen extends StatelessWidget {
                           width: 375,
                           height: 370,
                           decoration: ShapeDecoration(
-                            color: const Color.fromARGB(51, 88, 95, 112),
+                            color: heroBackgroundColor,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
@@ -111,7 +142,7 @@ class HomeScreen extends StatelessWidget {
                           width: 355,
                           height: 165,
                           decoration: ShapeDecoration(
-                            color: const Color.fromARGB(80, 98, 107, 118),
+                            color: heroCardColor,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
@@ -818,6 +849,8 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
     );
+          },
+        );
       },
     );
   }

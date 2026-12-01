@@ -1,6 +1,8 @@
 
+import 'dart:ui';
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme_controller.dart';
 import '../../data/repositories/grammar_repository.dart';
 import '../../models/grammar_question.dart';
 import 'quiz_result_screen.dart';
@@ -42,14 +44,15 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
     );
   }
 
-  List<MapEntry<String, String>> getOptions(GrammarQuestion question) {
+  List<MapEntry<String, String>> getOptions(
+    GrammarQuestion question,
+  ) {
     final options = question.options.entries.toList();
-
     options.sort((a, b) => a.key.compareTo(b.key));
-
     return options;
   }
 
+  // NEXT QUESTION
   void nextQuestion(List<GrammarQuestion> questions) {
     if (selectedAnswer == null) return;
 
@@ -87,6 +90,7 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
     }
   }
 
+  // QUIZ RESULT
   Future<void> showQuizResult(
     List<GrammarQuestion> questions,
   ) async {
@@ -111,84 +115,133 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFF6F8FC),
-              Color(0xFF252B38),
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: FutureBuilder<List<GrammarQuestion>>(
-            future: questionsFuture,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(
-                  child: CircularProgressIndicator(),
-                );
-              }
+    final controller = AppThemeController.instance;
 
-              if (snapshot.hasError) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Text(
-                      'Gagal memuat soal.\n${snapshot.error}',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: textColor,
-                        fontFamily: 'Poppins',
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, child) {
+        final isLight = controller.themeMode == ThemeMode.light;
+
+        final currentTextColor = isLight
+            ? const Color(0xFF1A1A1A)
+            : textColor;
+
+        final currentMutedColor = isLight
+            ? const Color(0xFF696969)
+            : mutedColor;
+
+        // BACKGROUND
+        final backgroundColors = isLight
+            ? const [
+                Color(0xFF0593C6),
+                Color(0xFFFCFFFF),
+              ]
+            : const [
+                Color(0xFFF6F8FC),
+                Color(0xFF252B38),
+              ];
+
+        return Scaffold(
+          backgroundColor: backgroundColors.last,
+          body: Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: backgroundColors,
+              ),
+            ),
+            child: SafeArea(
+              child: FutureBuilder<List<GrammarQuestion>>(
+                future: questionsFuture,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState ==
+                      ConnectionState.waiting) {
+                    return const Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  }
+
+                  if (snapshot.hasError) {
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Text(
+                          'Gagal memuat soal.\n${snapshot.error}',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: currentTextColor,
+                            fontFamily: 'Poppins',
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                );
-              }
+                    );
+                  }
 
-              final questions = snapshot.data ?? [];
+                  final questions = snapshot.data ?? [];
 
-              if (questions.isEmpty) {
-                return const Center(
-                  child: Text(
-                    'Soal untuk level ini belum tersedia.',
-                    style: TextStyle(
-                      color: textColor,
-                      fontFamily: 'Poppins',
-                    ),
-                  ),
-                );
-              }
+                  if (questions.isEmpty) {
+                    return Center(
+                      child: Text(
+                        'Soal untuk level ini belum tersedia.',
+                        style: TextStyle(
+                          color: currentTextColor,
+                          fontFamily: 'Poppins',
+                        ),
+                      ),
+                    );
+                  }
 
-              return _buildQuizContent(questions);
-            },
+                  return _buildQuizContent(
+                    questions,
+                    isLight: isLight,
+                    currentTextColor: currentTextColor,
+                    currentMutedColor: currentMutedColor,
+                  );
+                },
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
-  Widget _buildQuizContent(List<GrammarQuestion> questions) {
+  // QUIZ CONTENT
+  Widget _buildQuizContent(
+    List<GrammarQuestion> questions, {
+    required bool isLight,
+    required Color currentTextColor,
+    required Color currentMutedColor,
+  }) {
     final question = questions[currentQuestion];
 
     return Column(
       children: [
-        _buildHeader(),
+        _buildHeader(
+          isLight: isLight,
+          currentTextColor: currentTextColor,
+          currentMutedColor: currentMutedColor,
+        ),
 
         Expanded(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 23, 16, 24),
             child: Column(
               children: [
-                _buildInstruction(),
+                _buildInstruction(
+                  isLight: isLight,
+                  currentTextColor: currentTextColor,
+                ),
 
                 const SizedBox(height: 17),
 
-                _buildQuestionCard(question),
+                _buildQuestionCard(
+                  question,
+                  isLight: isLight,
+                  currentTextColor: currentTextColor,
+                ),
 
                 const SizedBox(height: 17),
 
@@ -204,7 +257,12 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
     );
   }
 
-  Widget _buildHeader() {
+  // HEADER
+  Widget _buildHeader({
+    required bool isLight,
+    required Color currentTextColor,
+    required Color currentMutedColor,
+  }) {
     return SizedBox(
       height: 115,
       child: Stack(
@@ -215,23 +273,25 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
             top: 33,
             child: Column(
               children: [
-                const Text(
+                Text(
                   'Quiz',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: textColor,
+                    color: currentTextColor,
                     fontSize: 22,
                     fontFamily: 'Poppins',
                     fontWeight: FontWeight.w700,
                     height: 1.25,
                   ),
                 ),
+
                 const SizedBox(height: 3),
+
                 Text(
                   'Level ${widget.levelNumber}',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: mutedColor,
+                  style: TextStyle(
+                    color: currentMutedColor,
                     fontSize: 12,
                     fontFamily: 'Poppins',
                   ),
@@ -239,13 +299,16 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
               ],
             ),
           ),
+
           Positioned(
             left: 0,
             right: 0,
             bottom: 0,
             child: Container(
               height: 1,
-              color: const Color(0xFFD9E0EF),
+              color: isLight
+                  ? Colors.white.withValues(alpha: 0.7)
+                  : const Color(0xFFD9E0EF),
             ),
           ),
         ],
@@ -253,25 +316,84 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
     );
   }
 
-  Widget _buildInstruction() {
-    return Container(
+  // GLASS SURFACE
+  Widget _buildGlassSurface({
+    required Widget child,
+    required bool isLight,
+    required EdgeInsetsGeometry padding,
+    required double radius,
+    required Color darkColor,
+    Color? darkBorder,
+  }) {
+    final container = Container(
       width: double.infinity,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: isLight
+            ? const Color(0x66B8C1CD)
+            : darkColor,
+        borderRadius: BorderRadius.circular(radius),
+        border: isLight
+            ? Border.all(
+                color: Colors.white.withValues(alpha: 0.70),
+                width: 0.8,
+              )
+            : darkBorder != null
+                ? Border.all(
+                    color: darkBorder,
+                    width: 0.8,
+                  )
+                : null,
+        boxShadow: isLight
+            ? [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 7,
+                  offset: const Offset(0, 3),
+                ),
+              ]
+            : [],
+      ),
+      child: child,
+    );
+
+    if (!isLight) {
+      return container;
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: 12,
+          sigmaY: 12,
+        ),
+        child: container,
+      ),
+    );
+  }
+
+  // INSTRUCTION
+  Widget _buildInstruction({
+    required bool isLight,
+    required Color currentTextColor,
+  }) {
+    return _buildGlassSurface(
+      isLight: isLight,
+      radius: 12,
       padding: const EdgeInsets.symmetric(
         horizontal: 19,
         vertical: 12,
       ),
-      decoration: BoxDecoration(
-        color: const Color(0x33FBF1E2),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: const Align(
+      darkColor: const Color(0x33FBF1E2),
+      child: Align(
         alignment: Alignment.centerLeft,
         child: Text(
           'Petunjuk\n'
           'Pilih jawaban yang paling tepat.\n'
           'Kerjakan semua soal untuk menyelesaikan kuis level ini.',
           style: TextStyle(
-            color: textColor,
+            color: currentTextColor,
             fontSize: 12,
             fontFamily: 'Poppins',
             fontWeight: FontWeight.w400,
@@ -282,28 +404,31 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
     );
   }
 
-  Widget _buildQuestionCard(GrammarQuestion question) {
+  // QUESTION CARD
+  Widget _buildQuestionCard(
+    GrammarQuestion question, {
+    required bool isLight,
+    required Color currentTextColor,
+  }) {
     final options = getOptions(question);
 
-    return Container(
-      width: double.infinity,
+    return _buildGlassSurface(
+      isLight: isLight,
+      radius: 12,
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.10),
-        border: Border.all(
-          width: 1,
-          color: const Color(0xFFD9E0EF),
-        ),
-        borderRadius: BorderRadius.circular(12),
-      ),
+      darkColor: Colors.white.withValues(alpha: 0.10),
+      darkBorder: const Color(0xFFD9E0EF),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // QUESTION NUMBER
           Container(
             height: 28,
             padding: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
-              color: const Color(0xFFEAE7FF),
+              color: isLight
+                  ? const Color(0x33929EAE)
+                  : const Color(0xFFEAE7FF),
               borderRadius: BorderRadius.circular(24),
             ),
             child: Row(
@@ -314,11 +439,13 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
                   size: 14,
                   color: blue,
                 ),
+
                 const SizedBox(width: 5),
+
                 Text(
                   'Question ${currentQuestion + 1}',
-                  style: const TextStyle(
-                    color: textColor,
+                  style: TextStyle(
+                    color: currentTextColor,
                     fontSize: 10,
                     fontFamily: 'Poppins',
                     fontWeight: FontWeight.w500,
@@ -330,12 +457,13 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
 
           const SizedBox(height: 16),
 
+          // QUESTION TEXT
           SizedBox(
             width: double.infinity,
             child: Text(
               question.text,
-              style: const TextStyle(
-                color: textColor,
+              style: TextStyle(
+                color: currentTextColor,
                 fontSize: 18,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w600,
@@ -346,6 +474,7 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
 
           const SizedBox(height: 16),
 
+          // ANSWER OPTIONS
           ...List.generate(options.length, (index) {
             return Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -353,18 +482,23 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
                 index: index,
                 label: options[index].key,
                 answer: options[index].value,
+                isLight: isLight,
+                currentTextColor: currentTextColor,
               ),
             );
           }),
 
           const SizedBox(height: 1),
 
+          // HUSKY IMAGE
           Container(
             width: 156,
             height: 85,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: const Color(0xFFF6F8FC),
+              color: isLight
+                  ? Colors.white.withValues(alpha: 0.20)
+                  : const Color(0xFFF6F8FC),
               borderRadius: BorderRadius.circular(5),
             ),
             child: Image.asset(
@@ -379,14 +513,32 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
     );
   }
 
+  // ANSWER OPTION
   Widget _buildOption({
     required int index,
     required String label,
     required String answer,
+    required bool isLight,
+    required Color currentTextColor,
   }) {
     final isSelected = selectedAnswer == index;
 
+    final backgroundColor = isLight
+        ? isSelected
+            ? blue.withValues(alpha: 0.14)
+            : const Color(0x66B8C1CD)
+        : isSelected
+            ? const Color(0x33EAE7FF)
+            : Colors.white.withValues(alpha: 0.10);
+
+    final borderColor = isSelected
+        ? blue
+        : isLight
+            ? Colors.white.withValues(alpha: 0.80)
+            : const Color(0xFFD9E0EF);
+
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: () {
         setState(() {
           selectedAnswer = index;
@@ -398,27 +550,26 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
         height: 49,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
-          color: isSelected
-              ? const Color(0x33EAE7FF)
-              : Colors.white.withValues(alpha: 0.10),
+          color: backgroundColor,
           border: Border.all(
             width: isSelected ? 1.3 : 1,
-            color: isSelected
-                ? blue
-                : const Color(0xFFD9E0EF),
+            color: borderColor,
           ),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
+            // OPTION LABEL
             Container(
               width: 28,
               height: 28,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: isSelected
-                    ? Colors.white
-                    : const Color(0xFFF6F8FC),
+                color: isLight
+                    ? Colors.white.withValues(alpha: 0.65)
+                    : isSelected
+                        ? Colors.white
+                        : const Color(0xFFF6F8FC),
                 shape: BoxShape.circle,
                 border: Border.all(
                   width: 1,
@@ -430,7 +581,7 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
               child: Text(
                 label,
                 style: TextStyle(
-                  color: isSelected ? blue : textColor,
+                  color: isSelected ? blue : currentTextColor,
                   fontSize: 13,
                   fontFamily: 'Inter',
                   fontWeight: FontWeight.w500,
@@ -440,11 +591,12 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
 
             const SizedBox(width: 14),
 
+            // ANSWER TEXT
             Expanded(
               child: Text(
                 answer,
-                style: const TextStyle(
-                  color: textColor,
+                style: TextStyle(
+                  color: currentTextColor,
                   fontSize: 14,
                   fontFamily: 'Poppins',
                   fontWeight: FontWeight.w400,
@@ -452,6 +604,7 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
               ),
             ),
 
+            // SELECTED INDICATOR
             if (isSelected)
               const Icon(
                 Icons.keyboard_arrow_down_rounded,
@@ -464,6 +617,7 @@ class _GrammarQuizScreenState extends State<GrammarQuizScreen> {
     );
   }
 
+  // NEXT BUTTON
   Widget _buildNextButton(List<GrammarQuestion> questions) {
     return SizedBox(
       width: 102,

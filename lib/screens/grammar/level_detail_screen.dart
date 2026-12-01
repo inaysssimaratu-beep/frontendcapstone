@@ -1,6 +1,8 @@
 
+import 'dart:ui';
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme_controller.dart';
 import '../../data/repositories/grammar_repository.dart';
 import '../../models/grammar_material.dart';
 import 'grammar_detail_screen.dart';
@@ -24,8 +26,8 @@ class LevelDetailScreen extends StatefulWidget {
 }
 
 class _LevelDetailScreenState extends State<LevelDetailScreen> {
-  static const Color textColor = Color(0xFF202B45);
-  static const Color mutedColor = Color(0xFF64748B);
+  static const Color darkTextColor = Color(0xFF202B45);
+  static const Color darkMutedColor = Color(0xFF64748B);
   static const Color blue = Color(0xFF0593C6);
 
   final GrammarRepository repository = DummyGrammarRepository();
@@ -51,6 +53,7 @@ class _LevelDetailScreenState extends State<LevelDetailScreen> {
     );
   }
 
+  // CONTINUE LEARNING
   Future<void> continueLearning(
     List<GrammarMaterial> materials,
   ) async {
@@ -91,13 +94,14 @@ class _LevelDetailScreenState extends State<LevelDetailScreen> {
     }
   }
 
+  // FINAL QUIZ
   Future<void> startFinalQuiz() async {
     final quizResult = await Navigator.push<bool>(
       context,
       MaterialPageRoute(
         builder: (_) => GrammarQuizScreen(
           levelNumber: widget.levelNumber,
-),
+        ),
       ),
     );
 
@@ -139,68 +143,109 @@ class _LevelDetailScreenState extends State<LevelDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFF6F8FC),
-              Color(0xFF252B38),
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: FutureBuilder<List<GrammarMaterial>>(
-            future: materialsFuture,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(
-                  child: CircularProgressIndicator(),
-                );
-              }
+    final controller = AppThemeController.instance;
 
-              if (snapshot.hasError) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Text(
-                      'Gagal memuat materi.\n${snapshot.error}',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: textColor,
-                        fontFamily: 'Poppins',
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, child) {
+        final isLight = controller.themeMode == ThemeMode.light;
+
+        // TEXT COLORS
+        final textColor = isLight
+            ? const Color(0xFF1A1A1A)
+            : darkTextColor;
+
+        final mutedColor = isLight
+            ? const Color(0xFF696969)
+            : darkMutedColor;
+
+        // BACKGROUND
+        final backgroundColors = isLight
+            ? const [
+                Color(0xFF0593C6),
+                Color(0xFFFCFFFF),
+              ]
+            : const [
+                Color(0xFFF6F8FC),
+                Color(0xFF252B38),
+              ];
+
+        return Scaffold(
+          backgroundColor: backgroundColors.last,
+          body: Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: backgroundColors,
+              ),
+            ),
+            child: SafeArea(
+              child: FutureBuilder<List<GrammarMaterial>>(
+                future: materialsFuture,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState ==
+                      ConnectionState.waiting) {
+                    return const Center(
+                      child: CircularProgressIndicator(
+                        color: blue,
                       ),
-                    ),
-                  ),
-                );
-              }
+                    );
+                  }
 
-              final materials = snapshot.data ?? [];
+                  if (snapshot.hasError) {
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Text(
+                          'Gagal memuat materi.\n${snapshot.error}',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: textColor,
+                            fontFamily: 'Poppins',
+                          ),
+                        ),
+                      ),
+                    );
+                  }
 
-              if (materials.isEmpty) {
-                return const Center(
-                  child: Text(
-                    'Materi untuk level ini belum tersedia.',
-                    style: TextStyle(
-                      color: textColor,
-                      fontFamily: 'Poppins',
-                    ),
-                  ),
-                );
-              }
+                  final materials = snapshot.data ?? [];
 
-              return _buildLevelContent(materials);
-            },
+                  if (materials.isEmpty) {
+                    return Center(
+                      child: Text(
+                        'Materi untuk level ini belum tersedia.',
+                        style: TextStyle(
+                          color: textColor,
+                          fontFamily: 'Poppins',
+                        ),
+                      ),
+                    );
+                  }
+
+                  return _buildLevelContent(
+                    materials,
+                    isLight: isLight,
+                    textColor: textColor,
+                    mutedColor: mutedColor,
+                  );
+                },
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
-  Widget _buildLevelContent(List<GrammarMaterial> materials) {
+  // LEVEL CONTENT
+  Widget _buildLevelContent(
+    List<GrammarMaterial> materials, {
+    required bool isLight,
+    required Color textColor,
+    required Color mutedColor,
+  }) {
     return LayoutBuilder(
       builder: (context, constraints) {
         return SingleChildScrollView(
@@ -213,9 +258,10 @@ class _LevelDetailScreenState extends State<LevelDetailScreen> {
               children: [
                 const SizedBox(height: 4),
 
+                // LEVEL TITLE
                 Text(
                   'Level ${widget.levelNumber}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Poppins',
                     fontSize: 24,
                     fontWeight: FontWeight.w700,
@@ -225,7 +271,7 @@ class _LevelDetailScreenState extends State<LevelDetailScreen> {
 
                 Text(
                   widget.levelTitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Poppins',
                     fontSize: 12,
                     color: mutedColor,
@@ -234,19 +280,17 @@ class _LevelDetailScreenState extends State<LevelDetailScreen> {
 
                 const SizedBox(height: 14),
 
-                Container(
-                  width: double.infinity,
+                // ABOUT LEVEL
+                _buildGlassPanel(
+                  isLight: isLight,
+                  radius: 14,
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: const Color(0x33EAE7FF),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
                   child: Text(
                     'Tentang level ini\n'
                     'Pelajari semua materi secara berurutan, '
                     'kemudian kerjakan satu kuis di akhir level.\n'
                     '${materials.length} materi · Kuis akhir level',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Poppins',
                       fontSize: 12,
                       height: 1.45,
@@ -257,7 +301,8 @@ class _LevelDetailScreenState extends State<LevelDetailScreen> {
 
                 const SizedBox(height: 14),
 
-                const Align(
+                // LEARNING PATH TITLE
+                Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
                     'Your Learning Path',
@@ -272,6 +317,7 @@ class _LevelDetailScreenState extends State<LevelDetailScreen> {
 
                 const SizedBox(height: 8),
 
+                // MATERIAL LIST
                 ...List.generate(materials.length, (index) {
                   final material = materials[index];
 
@@ -287,12 +333,16 @@ class _LevelDetailScreenState extends State<LevelDetailScreen> {
                       isCompleted: isCompleted,
                       isCurrent: isCurrent,
                       isLocked: isLocked,
+                      isLight: isLight,
+                      textColor: textColor,
+                      mutedColor: mutedColor,
                     ),
                   );
                 }),
 
                 const SizedBox(height: 12),
 
+                // CONTINUE BUTTON
                 SizedBox(
                   width: 214,
                   height: 42,
@@ -304,7 +354,8 @@ class _LevelDetailScreenState extends State<LevelDetailScreen> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xCC0593C6),
                       disabledBackgroundColor: Colors.grey,
-                      foregroundColor: Colors.black,
+                      foregroundColor:
+                          isLight ? Colors.white : Colors.black,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(24),
@@ -330,105 +381,197 @@ class _LevelDetailScreenState extends State<LevelDetailScreen> {
     );
   }
 
+  // GLASS PANEL
+  Widget _buildGlassPanel({
+    required Widget child,
+    required bool isLight,
+    required double radius,
+    required EdgeInsetsGeometry padding,
+  }) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: 12,
+          sigmaY: 12,
+        ),
+        child: Container(
+          width: double.infinity,
+          padding: padding,
+          decoration: BoxDecoration(
+            color: isLight
+                ? const Color(0x66B8C1CD)
+                : const Color(0x33EAE7FF),
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(
+              color: isLight
+                  ? Colors.white.withValues(alpha: 0.65)
+                  : Colors.transparent,
+              width: 0.8,
+            ),
+            boxShadow: isLight
+                ? [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.06),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ]
+                : [],
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+
+  // LESSON CARD
   Widget _buildLessonCard({
     required String title,
     required IconData icon,
     required bool isCompleted,
     required bool isCurrent,
     required bool isLocked,
+    required bool isLight,
+    required Color textColor,
+    required Color mutedColor,
   }) {
-    final iconColor = isLocked ? mutedColor : const Color(0xFF3457D5);
+    final iconColor = isLocked
+        ? mutedColor
+        : const Color(0xFF3457D5);
 
-    return Container(
-      width: double.infinity,
-      height: 73,
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.10),
-        border: Border.all(
-          color: isCurrent
-              ? const Color(0xFFEAE7FF)
-              : const Color(0xFFD9E0EF),
-          width: isCurrent ? 1.5 : 0.8,
+    final cardColor = isLight
+        ? const Color(0x66B8C1CD)
+        : Colors.white.withValues(alpha: 0.10);
+
+    final cardBorder = isCurrent
+        ? blue
+        : isLight
+            ? Colors.white.withValues(alpha: 0.75)
+            : const Color(0xFFD9E0EF);
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(
+          sigmaX: 10,
+          sigmaY: 10,
         ),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        children: [
-          const SizedBox(width: 8),
-
-          Container(
-            width: 26,
-            height: 26,
-            decoration: BoxDecoration(
-              color: isCompleted ? blue : const Color(0xFFEAE7FF),
-              shape: BoxShape.circle,
-              border: isCurrent
-                  ? Border.all(color: blue, width: 2.5)
-                  : null,
+        child: Container(
+          width: double.infinity,
+          height: 73,
+          decoration: BoxDecoration(
+            color: cardColor,
+            border: Border.all(
+              color: cardBorder,
+              width: isCurrent ? 1.5 : 0.8,
             ),
-            child: isCompleted
-                ? const Icon(
-                    Icons.check,
-                    size: 17,
-                    color: Colors.white,
-                  )
-                : null,
+            borderRadius: BorderRadius.circular(8),
+            boxShadow: isLight
+                ? [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.06),
+                      blurRadius: 5,
+                      offset: const Offset(0, 2),
+                    ),
+                  ]
+                : [],
           ),
+          child: Row(
+            children: [
+              const SizedBox(width: 8),
 
-          const SizedBox(width: 10),
-
-          Container(
-            width: 33,
-            height: 33,
-            decoration: BoxDecoration(
-              color: const Color(0xFFEAE7FF),
-              borderRadius: BorderRadius.circular(5),
-            ),
-            child: Icon(
-              icon,
-              size: 20,
-              color: iconColor,
-            ),
-          ),
-
-          const SizedBox(width: 12),
-
-          Expanded(
-            child: Text(
-              title,
-              maxLines: 2,
-              style: TextStyle(
-                fontFamily: 'Poppins',
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                color: isLocked ? mutedColor : textColor,
+              // STATUS INDICATOR
+              Container(
+                width: 26,
+                height: 26,
+                decoration: BoxDecoration(
+                  color: isCompleted
+                      ? blue
+                      : isLight
+                          ? const Color(0xFFEAF0FF)
+                          : const Color(0xFFEAE7FF),
+                  shape: BoxShape.circle,
+                  border: isCurrent
+                      ? Border.all(
+                          color: blue,
+                          width: 2.5,
+                        )
+                      : null,
+                ),
+                child: isCompleted
+                    ? const Icon(
+                        Icons.check,
+                        size: 17,
+                        color: Colors.white,
+                      )
+                    : null,
               ),
-            ),
-          ),
 
-          if (isCurrent)
-            Container(
-              margin: const EdgeInsets.only(right: 8),
-              padding: const EdgeInsets.symmetric(
-                horizontal: 8,
-                vertical: 4,
-              ),
-              decoration: BoxDecoration(
-                color: const Color(0xFFEAE7FF),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Text(
-                'Current',
-                style: TextStyle(
-                  fontFamily: 'Poppins',
-                  fontSize: 9,
-                  color: Color(0xFF3457D5),
+              const SizedBox(width: 10),
+
+              // LESSON ICON
+              Container(
+                width: 33,
+                height: 33,
+                decoration: BoxDecoration(
+                  color: isLight
+                      ? Colors.white.withValues(alpha: 0.50)
+                      : const Color(0xFFEAE7FF),
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Icon(
+                  icon,
+                  size: 20,
+                  color: iconColor,
                 ),
               ),
-            ),
 
-          const SizedBox(width: 4),
-        ],
+              const SizedBox(width: 12),
+
+              // LESSON TITLE
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Poppins',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: isLocked ? mutedColor : textColor,
+                  ),
+                ),
+              ),
+
+              // CURRENT LABEL
+              if (isCurrent)
+                Container(
+                  margin: const EdgeInsets.only(right: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: isLight
+                        ? const Color(0xFFEAF0FF)
+                        : const Color(0xFFEAE7FF),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Text(
+                    'Current',
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 9,
+                      color: Color(0xFF3457D5),
+                    ),
+                  ),
+                ),
+
+              const SizedBox(width: 4),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -37,8 +37,8 @@ class SettingsScreen extends StatelessWidget {
         // BACKGROUND MATCHING PROFILE SCREEN
         final backgroundColors = isLight
             ? const [
-                Color(0xFFF6F8FC),
-                Color(0xFFE6F0F7),
+                Color(0xFF0593C6),
+                Color(0xFFFCFFFF),
               ]
             : const [
                 Color(0xFFF6F8FC),
@@ -46,9 +46,7 @@ class SettingsScreen extends StatelessWidget {
               ];
 
         return Scaffold(
-          backgroundColor: isLight
-              ? const Color(0xFFE6F0F7)
-              : const Color(0xFF252B38),
+          backgroundColor: backgroundColors.last,
 
           body: Container(
             width: double.infinity,
