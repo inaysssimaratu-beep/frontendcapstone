@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import '../../core/theme/app_theme_controller.dart';
 
 class ChatbotScreen extends StatefulWidget {
   const ChatbotScreen({super.key});
@@ -84,8 +85,12 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
     super.dispose();
   }
 
-  Widget messageBubble(Map<String, dynamic> message) {
-    final bool isUser = message['isUser'];
+  Widget messageBubble(
+    Map<String, dynamic> message, {
+    required Color bubbleColor,
+    required Color bubbleBorder,
+  }) {
+    final bool isUser = message['isUser'] as bool;
 
     return Align(
       alignment:
@@ -98,9 +103,9 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
           vertical: 12,
         ),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.18),
+          color: bubbleColor,
           border: Border.all(
-            color: Colors.white.withValues(alpha: 0.15),
+            color: bubbleBorder,
           ),
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(22),
@@ -110,7 +115,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
           ),
         ),
         child: Text(
-          message['text'],
+          message['text'] as String,
           style: const TextStyle(
             color: textColor,
             fontSize: 13,
@@ -124,170 +129,233 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset: true,
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Colors.white,
-              Color(0xFF252B38),
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              // HEADER
-              Container(
-                height: 65,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.12),
-                  border: Border(
-                    bottom: BorderSide(
-                      color: Colors.white.withValues(alpha: 0.7),
-                      width: 1.5,
+    final themeController = AppThemeController.instance;
+
+    return AnimatedBuilder(
+      animation: themeController,
+      builder: (context, child) {
+        final isLight =
+            themeController.themeMode == ThemeMode.light;
+
+        // BACKGROUND
+        final backgroundColors = isLight
+            ? const [
+                Color(0xFF0593C6),
+                Color(0xFFDFF5FA),
+              ]
+            : const [
+                Colors.white,
+                Color(0xFF252B38),
+              ];
+
+        // HEADER GLASS
+        final headerBackground = isLight
+            ? Colors.white.withValues(alpha: 0.10)
+            : Colors.white.withValues(alpha: 0.12);
+
+        final headerBorder = isLight
+            ? Colors.white.withValues(alpha: 0.85)
+            : Colors.white.withValues(alpha: 0.7);
+
+        // CHAT BUBBLE
+        final bubbleColor = isLight
+            ? Colors.white.withValues(alpha: 0.18)
+            : Colors.white.withValues(alpha: 0.18);
+
+        final bubbleBorder = isLight
+            ? Colors.white.withValues(alpha: 0.85)
+            : Colors.white.withValues(alpha: 0.15);
+
+        // MESSAGE INPUT
+        final inputBackground = isLight
+            ? Colors.white.withValues(alpha: 0.18)
+            : const Color(0x33EAE7FF);
+
+        final inputBorder = isLight
+            ? Colors.white.withValues(alpha: 0.85)
+            : Colors.white.withValues(alpha: 0.15);
+
+        return Scaffold(
+          resizeToAvoidBottomInset: true,
+          backgroundColor: backgroundColors.last,
+          body: Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: backgroundColors,
+              ),
+            ),
+            child: SafeArea(
+              child: Column(
+                children: [
+                  // HEADER
+                  Container(
+                    height: 65,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
                     ),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    IconButton(
-                      onPressed: () => Navigator.maybePop(context),
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_rounded,
-                        size: 19,
-                        color: textColor,
-                      ),
-                    ),
-
-                    const SizedBox(width: 5),
-
-                    const Text(
-                      'Chatbot',
-                      style: TextStyle(
-                        color: textColor,
-                        fontSize: 19,
-                        fontFamily: 'Poppins',
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-
-                    const Spacer(),
-
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: blue,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Text(
-                        'Free chat',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontFamily: 'Poppins',
-                          fontWeight: FontWeight.w500,
+                    decoration: BoxDecoration(
+                      color: headerBackground,
+                      border: Border(
+                        bottom: BorderSide(
+                          color: headerBorder,
+                          width: 1.5,
                         ),
                       ),
                     ),
-                  ],
-                ),
-              ),
-
-              // CHAT MESSAGES
-              Expanded(
-                child: ListView.builder(
-                  controller: scrollController,
-                  padding: const EdgeInsets.fromLTRB(10, 45, 10, 20),
-                  itemCount: messages.length,
-                  itemBuilder: (context, index) {
-                    return messageBubble(messages[index]);
-                  },
-                ),
-              ),
-
-              // MESSAGE INPUT
-              Container(
-                margin: const EdgeInsets.fromLTRB(10, 0, 10, 12),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 9,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0x33EAE7FF),
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(14),
-                    topRight: Radius.circular(14),
-                    bottomLeft: Radius.circular(36),
-                    bottomRight: Radius.circular(36),
-                  ),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.15),
-                  ),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: messageController,
-                        minLines: 1,
-                        maxLines: 4,
-                        style: const TextStyle(
-                          color: textColor,
-                          fontSize: 13,
-                          fontFamily: 'Poppins',
+                    child: Row(
+                      children: [
+                        IconButton(
+                          onPressed: () =>
+                              Navigator.maybePop(context),
+                          icon: const Icon(
+                            Icons.arrow_back_ios_new_rounded,
+                            size: 19,
+                            color: textColor,
+                          ),
                         ),
-                        decoration: const InputDecoration(
-                          hintText: 'ask anything......',
-                          hintStyle: TextStyle(
-                            color: mutedColor,
-                            fontSize: 12,
+
+                        const SizedBox(width: 5),
+
+                        const Text(
+                          'Chatbot',
+                          style: TextStyle(
+                            color: textColor,
+                            fontSize: 19,
                             fontFamily: 'Poppins',
-                          ),
-                          border: InputBorder.none,
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: 2,
-                            vertical: 9,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                        onSubmitted: (_) => sendMessage(),
+
+                        const Spacer(),
+
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: blue,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Text(
+                            'Free chat',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 10,
+                              fontFamily: 'Poppins',
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // CHAT MESSAGES
+                  Expanded(
+                    child: ListView.builder(
+                      controller: scrollController,
+                      padding: const EdgeInsets.fromLTRB(
+                        10,
+                        45,
+                        10,
+                        20,
+                      ),
+                      itemCount: messages.length,
+                      itemBuilder: (context, index) {
+                        return messageBubble(
+                          messages[index],
+                          bubbleColor: bubbleColor,
+                          bubbleBorder: bubbleBorder,
+                        );
+                      },
+                    ),
+                  ),
+
+                  // MESSAGE INPUT
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(
+                      10,
+                      0,
+                      10,
+                      12,
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: inputBackground,
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(14),
+                        topRight: Radius.circular(14),
+                        bottomLeft: Radius.circular(36),
+                        bottomRight: Radius.circular(36),
+                      ),
+                      border: Border.all(
+                        color: inputBorder,
                       ),
                     ),
-
-                    const SizedBox(width: 8),
-
-                    GestureDetector(
-                      onTap: sendMessage,
-                      child: Container(
-                        width: 38,
-                        height: 38,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFFFBF0E1),
-                          shape: BoxShape.circle,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: messageController,
+                            minLines: 1,
+                            maxLines: 4,
+                            style: const TextStyle(
+                              color: textColor,
+                              fontSize: 13,
+                              fontFamily: 'Poppins',
+                            ),
+                            decoration: const InputDecoration(
+                              hintText: 'ask anything......',
+                              hintStyle: TextStyle(
+                                color: mutedColor,
+                                fontSize: 12,
+                                fontFamily: 'Poppins',
+                              ),
+                              border: InputBorder.none,
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: 2,
+                                vertical: 9,
+                              ),
+                            ),
+                            onSubmitted: (_) => sendMessage(),
+                          ),
                         ),
-                        child: const Icon(
-                          Icons.arrow_upward_rounded,
-                          color: mutedColor,
-                          size: 22,
+
+                        const SizedBox(width: 8),
+
+                        GestureDetector(
+                          onTap: sendMessage,
+                          child: Container(
+                            width: 38,
+                            height: 38,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFFFBF0E1),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.arrow_upward_rounded,
+                              color: mutedColor,
+                              size: 22,
+                            ),
+                          ),
                         ),
-                      ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

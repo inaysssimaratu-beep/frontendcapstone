@@ -72,10 +72,9 @@ class _MainNavigationState extends State<MainNavigation> {
         children: pages,
       ),
 
-      // Tombol kamera disembunyikan pada halaman Tryout
-      floatingActionButton: currentIndex == 2
-          ? null
-          : FloatingActionButton(
+      // Tombol kamera hanya muncul di halaman Home
+      floatingActionButton: currentIndex == 0
+          ? FloatingActionButton(
               onPressed: openCamera,
               backgroundColor:
                   const Color.fromARGB(255, 99, 99, 197),
@@ -86,7 +85,8 @@ class _MainNavigationState extends State<MainNavigation> {
                 Icons.camera_alt_rounded,
                 size: 26,
               ),
-            ),
+            )
+          : null,
 
       floatingActionButtonLocation:
           FloatingActionButtonLocation.endFloat,

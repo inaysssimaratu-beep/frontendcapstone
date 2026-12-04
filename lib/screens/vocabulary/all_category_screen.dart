@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme_controller.dart';
 import '../../data/dummy/dummy_categories.dart';
 import '../../data/dummy/dummy_vocabularies.dart';
 import '../../models/vocabulary_category.dart';
@@ -14,13 +15,10 @@ class AllCategoryScreen extends StatefulWidget {
 }
 
 class _AllCategoryScreenState extends State<AllCategoryScreen> {
-  final TextEditingController searchController = TextEditingController();
+  final TextEditingController searchController =
+      TextEditingController();
 
   String searchQuery = '';
-
-  final Color textColor = const Color(0xFF202B45);
-  final Color mutedColor = const Color(0xFF64748B);
-  final Color borderColor = const Color(0xFFD9E0EF);
 
   List<VocabularyCategory> get filteredCategories {
     if (searchQuery.isEmpty) {
@@ -91,237 +89,309 @@ class _AllCategoryScreenState extends State<AllCategoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final categories = filteredCategories;
+    final themeController = AppThemeController.instance;
 
-    return Scaffold(
-      backgroundColor: const Color(0xFF252B38),
-      body: SafeArea(
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
+    return AnimatedBuilder(
+      animation: themeController,
+      builder: (context, child) {
+        final isLight =
+            themeController.themeMode == ThemeMode.light;
+
+        const textColor = Color(0xFF202B45);
+        const mutedColor = Color(0xFF64748B);
+        const borderColor = Color(0xFFD9E0EF);
+
+        // BACKGROUND
+        // Light Mode disamakan dengan Vocabulary dan Home
+        // Dark Mode tetap seperti sebelumnya
+        final backgroundColors = isLight
+            ? const [
+                Color(0xFF0593C6),
+                Color(0xFFFCFFFF),
+              ]
+            : const [
                 Color(0xFFF6F8FC),
                 Color(0xFF252B38),
-              ],
-            ),
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Column(
-            children: [
-              // Header
-              Padding(
-                padding: const EdgeInsets.fromLTRB(19, 15, 19, 18),
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: Icon(
-                        Icons.arrow_back,
-                        color: mutedColor,
-                        size: 23,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      'All Category',
-                      style: TextStyle(
-                        color: textColor,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
+              ];
+
+        // SEARCH FIELD
+        final searchColor = isLight
+            ? Colors.white.withValues(alpha: 0.78)
+            : Colors.white;
+
+        final searchBorder = isLight
+            ? Colors.white.withValues(alpha: 0.82)
+            : borderColor;
+
+        // CATEGORY CARD
+        final categoryBackground = isLight
+            ? Colors.white.withValues(alpha: 0.30)
+            : const Color(0x33B8C1CD);
+
+        final categoryBorder = isLight
+            ? Colors.white.withValues(alpha: 0.82)
+            : borderColor;
+
+        final categoryShadow = isLight
+            ? const [
+                BoxShadow(
+                  color: Color(0x10202B45),
+                  blurRadius: 8,
+                  offset: Offset(0, 2),
                 ),
-              ),
+              ]
+            : <BoxShadow>[];
 
-              // Search
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 19),
-                child: Container(
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(
-                      color: borderColor,
-                      width: 0.8,
-                    ),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: TextField(
-                    controller: searchController,
-                    onChanged: (value) {
-                      setState(() {
-                        searchQuery = value.toLowerCase().trim();
-                      });
-                    },
-                    style: TextStyle(
-                      color: textColor,
-                      fontSize: 12,
-                    ),
-                    decoration: InputDecoration(
-                      prefixIcon: Icon(
-                        Icons.search,
-                        color: mutedColor,
-                        size: 18,
-                      ),
-                      hintText: 'Search Category...',
-                      hintStyle: TextStyle(
-                        color: mutedColor,
-                        fontSize: 11,
-                      ),
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(
-                        vertical: 10,
-                      ),
-                      suffixIcon: searchQuery.isNotEmpty
-                          ? IconButton(
-                              icon: Icon(
-                                Icons.close,
-                                size: 16,
-                                color: mutedColor,
-                              ),
-                              onPressed: () {
-                                searchController.clear();
-                                setState(() {
-                                  searchQuery = '';
-                                });
-                              },
-                            )
-                          : null,
-                    ),
-                  ),
+        final categories = filteredCategories;
+
+        return Scaffold(
+          backgroundColor: backgroundColors.last,
+          body: SafeArea(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: backgroundColors,
                 ),
+                borderRadius: BorderRadius.circular(24),
               ),
-
-              const SizedBox(height: 20),
-
-              // Jumlah kategori
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 23),
-                child: Row(
-                  children: [
-                    Text(
-                      'Explore Categories',
-                      style: TextStyle(
-                        color: textColor,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
+              child: Column(
+                children: [
+                  // HEADER
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      19,
+                      15,
+                      19,
+                      18,
                     ),
-                    const Spacer(),
-                    Text(
-                      '${categories.length} Categories',
-                      style: TextStyle(
-                        color: mutedColor,
-                        fontSize: 10,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // Category Grid
-              Expanded(
-                child: categories.isEmpty
-                    ? Center(
-                        child: Text(
-                          'Kategori tidak ditemukan',
-                          style: TextStyle(
+                    child: Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () => Navigator.pop(context),
+                          child: const Icon(
+                            Icons.arrow_back,
                             color: mutedColor,
-                            fontSize: 12,
+                            size: 23,
                           ),
                         ),
-                      )
-                    : GridView.builder(
-                        padding: const EdgeInsets.fromLTRB(
-                          23,
-                          0,
-                          23,
-                          25,
+                        const SizedBox(width: 10),
+                        const Text(
+                          'All Category',
+                          style: TextStyle(
+                            color: textColor,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                        itemCount: categories.length,
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 4,
-                          crossAxisSpacing: 13,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 81 / 85,
+                      ],
+                    ),
+                  ),
+
+                  // SEARCH
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 19,
+                    ),
+                    child: Container(
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: searchColor,
+                        border: Border.all(
+                          color: searchBorder,
+                          width: 0.8,
                         ),
-                        itemBuilder: (context, index) {
-                          final category = categories[index];
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: TextField(
+                        controller: searchController,
+                        onChanged: (value) {
+                          setState(() {
+                            searchQuery =
+                                value.toLowerCase().trim();
+                          });
+                        },
+                        style: const TextStyle(
+                          color: textColor,
+                          fontSize: 12,
+                        ),
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(
+                            Icons.search,
+                            color: mutedColor,
+                            size: 18,
+                          ),
+                          hintText: 'Search Category...',
+                          hintStyle: const TextStyle(
+                            color: mutedColor,
+                            fontSize: 11,
+                          ),
+                          border: InputBorder.none,
+                          contentPadding:
+                              const EdgeInsets.symmetric(
+                            vertical: 10,
+                          ),
+                          suffixIcon: searchQuery.isNotEmpty
+                              ? IconButton(
+                                  icon: const Icon(
+                                    Icons.close,
+                                    size: 16,
+                                    color: mutedColor,
+                                  ),
+                                  onPressed: () {
+                                    searchController.clear();
+                                    setState(() {
+                                      searchQuery = '';
+                                    });
+                                  },
+                                )
+                              : null,
+                        ),
+                      ),
+                    ),
+                  ),
 
-                          final wordCount = dummyVocabularies
-                              .where(
-                                (vocabulary) =>
-                                    vocabulary.categoryId == category.id,
-                              )
-                              .length;
+                  const SizedBox(height: 20),
 
-                          return GestureDetector(
-                            onTap: () => openCategory(category),
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: const Color(0x33B8C1CD),
-                                border: Border.all(
-                                  color: borderColor,
-                                  width: 0.8,
-                                ),
-                                borderRadius: BorderRadius.circular(7),
-                              ),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Container(
-                                    width: 27,
-                                    height: 25,
-                                    decoration: BoxDecoration(
-                                      color: categoryColor(index),
-                                      borderRadius: BorderRadius.circular(5),
-                                    ),
-                                    child: Icon(
-                                      categoryIcon(category.icon),
-                                      size: 17,
-                                      color: const Color(0xFF5268D9),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 5),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 3,
-                                    ),
-                                    child: Text(
-                                      category.name,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        color: textColor,
-                                        fontSize: 9,
-                                      ),
-                                    ),
-                                  ),
-                                  Text(
-                                    '$wordCount words',
-                                    style: TextStyle(
-                                      color: mutedColor,
-                                      fontSize: 7,
-                                    ),
-                                  ),
-                                ],
+                  // CATEGORY TITLE
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 23,
+                    ),
+                    child: Row(
+                      children: [
+                        const Text(
+                          'Explore Categories',
+                          style: TextStyle(
+                            color: textColor,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          '${categories.length} Categories',
+                          style: const TextStyle(
+                            color: mutedColor,
+                            fontSize: 10,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  // CATEGORY GRID
+                  Expanded(
+                    child: categories.isEmpty
+                        ? const Center(
+                            child: Text(
+                              'Kategori tidak ditemukan',
+                              style: TextStyle(
+                                color: mutedColor,
+                                fontSize: 12,
                               ),
                             ),
-                          );
-                        },
-                      ),
+                          )
+                        : GridView.builder(
+                            padding: const EdgeInsets.fromLTRB(
+                              23,
+                              0,
+                              23,
+                              25,
+                            ),
+                            itemCount: categories.length,
+                            gridDelegate:
+                                const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 4,
+                              crossAxisSpacing: 13,
+                              mainAxisSpacing: 12,
+                              childAspectRatio: 81 / 85,
+                            ),
+                            itemBuilder: (context, index) {
+                              final category = categories[index];
+
+                              final wordCount =
+                                  dummyVocabularies.where(
+                                (vocabulary) =>
+                                    vocabulary.categoryId ==
+                                    category.id,
+                              ).length;
+
+                              return GestureDetector(
+                                onTap: () =>
+                                    openCategory(category),
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: categoryBackground,
+                                    border: Border.all(
+                                      color: categoryBorder,
+                                      width: 0.8,
+                                    ),
+                                    borderRadius:
+                                        BorderRadius.circular(7),
+                                    boxShadow: categoryShadow,
+                                  ),
+                                  child: Column(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        width: 27,
+                                        height: 25,
+                                        decoration: BoxDecoration(
+                                          color: categoryColor(index),
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                        ),
+                                        child: Icon(
+                                          categoryIcon(category.icon),
+                                          size: 17,
+                                          color: const Color(
+                                            0xFF5268D9,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 5),
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.symmetric(
+                                          horizontal: 3,
+                                        ),
+                                        child: Text(
+                                          category.name,
+                                          maxLines: 1,
+                                          overflow:
+                                              TextOverflow.ellipsis,
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                            color: textColor,
+                                            fontSize: 9,
+                                          ),
+                                        ),
+                                      ),
+                                      Text(
+                                        '$wordCount words',
+                                        style: const TextStyle(
+                                          color: mutedColor,
+                                          fontSize: 7,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
