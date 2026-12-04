@@ -1,11 +1,8 @@
+class SpeakingParagraph {
+  final String text;
 
-class SpeakingSentence {
-  final String english;
-  final String indonesian;
-
-  const SpeakingSentence({
-    required this.english,
-    required this.indonesian,
+  const SpeakingParagraph({
+    required this.text,
   });
 }
 
@@ -15,7 +12,8 @@ class SpeakingLesson {
   final String subtitle;
   final String level;
   final int duration;
-  final List<SpeakingSentence> sentences;
+  final int wordCount;
+  final List<SpeakingParagraph> paragraphs;
 
   const SpeakingLesson({
     required this.id,
@@ -23,6 +21,7 @@ class SpeakingLesson {
     required this.subtitle,
     required this.level,
     required this.duration,
-    required this.sentences,
+    required this.wordCount,
+    required this.paragraphs,
   });
 }
