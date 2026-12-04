@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
 
@@ -71,18 +72,21 @@ class _MainNavigationState extends State<MainNavigation> {
         children: pages,
       ),
 
-      // Tombol kamera melayang dan terpisah dari navigasi
-      floatingActionButton: FloatingActionButton(
-        onPressed: openCamera,
-        backgroundColor: const Color.fromARGB(255, 99, 99, 197),
-        foregroundColor: Colors.white,
-        elevation: 6,
-        shape: const CircleBorder(),
-        child: const Icon(
-          Icons.camera_alt_rounded,
-          size: 26,
-        ),
-      ),
+      // Tombol kamera disembunyikan pada halaman Tryout
+      floatingActionButton: currentIndex == 2
+          ? null
+          : FloatingActionButton(
+              onPressed: openCamera,
+              backgroundColor:
+                  const Color.fromARGB(255, 99, 99, 197),
+              foregroundColor: Colors.white,
+              elevation: 6,
+              shape: const CircleBorder(),
+              child: const Icon(
+                Icons.camera_alt_rounded,
+                size: 26,
+              ),
+            ),
 
       floatingActionButtonLocation:
           FloatingActionButtonLocation.endFloat,

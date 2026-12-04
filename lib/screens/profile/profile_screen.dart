@@ -1,5 +1,7 @@
 
 import 'package:flutter/material.dart';
+
+import '../../core/theme/app_theme_controller.dart';
 import 'edit_profile_screen.dart';
 import 'settings_screen.dart';
 
@@ -16,13 +18,11 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
 
-  // DATA PROFILE
   String name = 'Bulan Bintang Rembulan';
   String username = '@bulan.learns';
   String email = 'bulan@example.com';
   String bio = 'Belajar Inggris biar bisa kuliah di luar negeri.';
 
-  // EDIT PROFILE
   Future<void> _openEditProfile() async {
     final result = await Navigator.push<Map<String, String>>(
       context,
@@ -46,7 +46,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
-  // OPEN SETTINGS
   void _openSettings() {
     Navigator.push(
       context,
@@ -58,293 +57,369 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFF6F8FC),
-              Color(0xFF252B38),
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
-            child: Column(
-              children: [
+    final controller = AppThemeController.instance;
 
-                // HEADER
-                Row(
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, child) {
+
+        final isLight = controller.themeMode == ThemeMode.light;
+
+        // LIGHT MODE
+        // Mengikuti warna HomeScreen.
+
+        // DARK MODE
+        // Mempertahankan seluruh warna asli ProfileScreen.
+
+        final backgroundColors = isLight
+            ? const [
+                Color(0xFF0593C6),
+                Color(0xFFFCFFFF),
+              ]
+            : const [
+                Color(0xFFF6F8FC),
+                Color(0xFF252B38),
+              ];
+
+        final textColor = isLight
+            ? const Color(0xFF1A1A1A)
+            : ProfileScreen.textColor;
+
+        final mutedColor = isLight
+            ? const Color(0xFF696969)
+            : ProfileScreen.mutedColor;
+
+        final cardColor = isLight
+            ? const Color(0x66B8C1CD)
+            : Colors.white.withValues(alpha: 0.10);
+
+        final Border? cardBorder = isLight
+            ? Border.all(
+                color: Colors.white.withValues(alpha: 0.85),
+                width: 0.8,
+              )
+            : null;
+
+        return Scaffold(
+          backgroundColor: backgroundColors.last,
+
+          body: Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: backgroundColors,
+              ),
+            ),
+
+            child: SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
+
+                child: Column(
                   children: [
-                    IconButton(
-                      onPressed: () => Navigator.pop(context),
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new_rounded,
-                        size: 19,
-                        color: ProfileScreen.mutedColor,
-                      ),
-                    ),
 
-                    const Spacer(),
-
-                    const Column(
+                    // HEADER
+                    Row(
                       children: [
-                        Text(
-                          'My Profile',
-                          style: TextStyle(
-                            color: ProfileScreen.textColor,
-                            fontSize: 20,
-                            fontFamily: 'Poppins',
-                            fontWeight: FontWeight.w700,
+                        IconButton(
+                          onPressed: () => Navigator.pop(context),
+                          icon: Icon(
+                            Icons.arrow_back_ios_new_rounded,
+                            size: 19,
+                            color: mutedColor,
                           ),
                         ),
-                        Text(
-                          'Manage your account and settings',
-                          style: TextStyle(
-                            color: ProfileScreen.mutedColor,
-                            fontSize: 10,
-                            fontFamily: 'Poppins',
-                          ),
-                        ),
-                      ],
-                    ),
 
-                    const Spacer(),
-                    const SizedBox(width: 48),
-                  ],
-                ),
+                        const Spacer(),
 
-                const SizedBox(height: 18),
-
-                // PROFILE CARD
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.10),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Row(
-                    children: [
-                      _buildAvatar(),
-
-                      const SizedBox(width: 16),
-
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        Column(
                           children: [
                             Text(
-                              name,
-                              style: const TextStyle(
-                                color: ProfileScreen.textColor,
-                                fontSize: 15,
+                              'My Profile',
+                              style: TextStyle(
+                                color: textColor,
+                                fontSize: 20,
                                 fontFamily: 'Poppins',
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
 
-                            const SizedBox(height: 3),
-
                             Text(
-                              email,
-                              style: const TextStyle(
-                                color: ProfileScreen.mutedColor,
-                                fontSize: 11,
+                              'Manage your account and settings',
+                              style: TextStyle(
+                                color: mutedColor,
+                                fontSize: 10,
                                 fontFamily: 'Poppins',
-                              ),
-                            ),
-
-                            const SizedBox(height: 10),
-
-                            GestureDetector(
-                              onTap: _openEditProfile,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 13,
-                                  vertical: 7,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: ProfileScreen.blue,
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.edit_rounded,
-                                      color: Colors.white,
-                                      size: 12,
-                                    ),
-                                    SizedBox(width: 5),
-                                    Text(
-                                      'Edit Profile',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 11,
-                                        fontFamily: 'Poppins',
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ],
-                                ),
                               ),
                             ),
                           ],
                         ),
+
+                        const Spacer(),
+                        const SizedBox(width: 48),
+                      ],
+                    ),
+
+                    const SizedBox(height: 18),
+
+                    // PROFILE CARD
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: cardColor,
+                        borderRadius: BorderRadius.circular(16),
+                        border: cardBorder,
                       ),
-                    ],
-                  ),
-                ),
 
-                const SizedBox(height: 14),
-
-                // LEVEL PROGRESS
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.10),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    children: [
-                      const Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      child: Row(
                         children: [
-                          Text(
-                            'Menuju Level 3',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 11,
-                              fontFamily: 'Poppins',
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          Text(
-                            '340 / 500 XP',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 11,
-                              fontFamily: 'Poppins',
+                          _buildAvatar(),
+
+                          const SizedBox(width: 16),
+
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+
+                                Text(
+                                  name,
+                                  style: TextStyle(
+                                    color: textColor,
+                                    fontSize: 15,
+                                    fontFamily: 'Poppins',
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+
+                                const SizedBox(height: 3),
+
+                                Text(
+                                  email,
+                                  style: TextStyle(
+                                    color: mutedColor,
+                                    fontSize: 11,
+                                    fontFamily: 'Poppins',
+                                  ),
+                                ),
+
+                                const SizedBox(height: 10),
+
+                                GestureDetector(
+                                  onTap: _openEditProfile,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 13,
+                                      vertical: 7,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: ProfileScreen.blue,
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          Icons.edit_rounded,
+                                          color: Colors.white,
+                                          size: 12,
+                                        ),
+                                        SizedBox(width: 5),
+                                        Text(
+                                          'Edit Profile',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 11,
+                                            fontFamily: 'Poppins',
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
                       ),
+                    ),
 
-                      const SizedBox(height: 8),
+                    const SizedBox(height: 14),
 
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: const LinearProgressIndicator(
-                          value: 340 / 500,
-                          minHeight: 6,
-                          backgroundColor: Color(0xFFD9D9D9),
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            ProfileScreen.blue,
+                    // LEVEL PROGRESS
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: cardColor,
+                        borderRadius: BorderRadius.circular(12),
+                        border: cardBorder,
+                      ),
+
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Menuju Level 3',
+                                style: TextStyle(
+                                  color: isLight ? textColor : Colors.white,
+                                  fontSize: 11,
+                                  fontFamily: 'Poppins',
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+
+                              Text(
+                                '340 / 500 XP',
+                                style: TextStyle(
+                                  color: isLight ? textColor : Colors.white,
+                                  fontSize: 11,
+                                  fontFamily: 'Poppins',
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          const SizedBox(height: 8),
+
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: const LinearProgressIndicator(
+                              value: 340 / 500,
+                              minHeight: 6,
+                              backgroundColor: Color(0xFFD9D9D9),
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                ProfileScreen.blue,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 14),
+
+                    // STATISTICS
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildStatCard(
+                            icon: Icons.menu_book_rounded,
+                            iconColor: const Color(0xFF6879F5),
+                            backgroundColor: const Color(0x33EAE7FF),
+                            value: '15',
+                            label: 'Lessons\nCompleted',
+                            textColor: textColor,
+                            mutedColor: mutedColor,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
 
-                const SizedBox(height: 14),
+                        const SizedBox(width: 10),
 
-                // STATISTICS
-                Row(
-                  children: [
-                    Expanded(
-                      child: _buildStatCard(
-                        icon: Icons.menu_book_rounded,
-                        iconColor: const Color(0xFF6879F5),
-                        backgroundColor: const Color(0x33EAE7FF),
-                        value: '15',
-                        label: 'Lessons\nCompleted',
-                      ),
+                        Expanded(
+                          child: _buildStatCard(
+                            icon: Icons.local_fire_department_rounded,
+                            iconColor: const Color(0xFFFFA34D),
+                            backgroundColor: const Color(0x33DFF5EA),
+                            value: '7',
+                            label: 'Day Streak',
+                            textColor: textColor,
+                            mutedColor: mutedColor,
+                          ),
+                        ),
+
+                        const SizedBox(width: 10),
+
+                        Expanded(
+                          child: _buildStatCard(
+                            icon: Icons.stars_rounded,
+                            iconColor: const Color(0xFFFFC43D),
+                            backgroundColor: const Color(0x33EAE7FF),
+                            value: '120',
+                            label: 'Words Learned',
+                            textColor: textColor,
+                            mutedColor: mutedColor,
+                          ),
+                        ),
+                      ],
                     ),
 
-                    const SizedBox(width: 10),
+                    const SizedBox(height: 16),
 
-                    Expanded(
-                      child: _buildStatCard(
-                        icon: Icons.local_fire_department_rounded,
-                        iconColor: const Color(0xFFFFA34D),
-                        backgroundColor: const Color(0x33DFF5EA),
-                        value: '7',
-                        label: 'Day Streak',
-                      ),
+                    // SETTINGS
+                    _buildMenuItem(
+                      icon: Icons.settings_rounded,
+                      iconBackground: const Color(0xFFEAE7FF),
+                      title: 'Settings',
+                      subtitle: 'Sound, notifications, app preferences',
+                      onTap: _openSettings,
+                      textColor: textColor,
+                      mutedColor: mutedColor,
+                      cardColor: cardColor,
+                      cardBorder: cardBorder,
                     ),
 
-                    const SizedBox(width: 10),
+                    const SizedBox(height: 10),
 
-                    Expanded(
-                      child: _buildStatCard(
-                        icon: Icons.stars_rounded,
-                        iconColor: const Color(0xFFFFC43D),
-                        backgroundColor: const Color(0x33EAE7FF),
-                        value: '120',
-                        label: 'Words Learned',
-                      ),
+                    // NOTIFICATIONS
+                    _buildMenuItem(
+                      icon: Icons.notifications_active_rounded,
+                      iconBackground: const Color(0xFFDFF5EA),
+                      title: 'Notifications',
+                      subtitle: 'Alerts, reminders, push settings',
+                      onTap: () {},
+                      textColor: textColor,
+                      mutedColor: mutedColor,
+                      cardColor: cardColor,
+                      cardBorder: cardBorder,
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    // HELP & SUPPORT
+                    _buildMenuItem(
+                      icon: Icons.headset_mic_rounded,
+                      iconBackground: const Color(0xFFDFF5EA),
+                      title: 'Help & Support',
+                      subtitle: 'FAQs, contact us, feedback',
+                      onTap: () {},
+                      textColor: textColor,
+                      mutedColor: mutedColor,
+                      cardColor: cardColor,
+                      cardBorder: cardBorder,
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    // USER FEEDBACK
+                    _buildMenuItem(
+                      icon: Icons.rate_review_rounded,
+                      iconBackground: const Color(0xFFEAE7FF),
+                      title: 'User Feedback',
+                      subtitle: 'Share your thoughts and suggestions',
+                      onTap: () {},
+                      textColor: textColor,
+                      mutedColor: mutedColor,
+                      cardColor: cardColor,
+                      cardBorder: cardBorder,
                     ),
                   ],
                 ),
-
-                const SizedBox(height: 16),
-
-                // SETTINGS
-                _buildMenuItem(
-                  icon: Icons.settings_rounded,
-                  iconBackground: const Color(0xFFEAE7FF),
-                  title: 'Settings',
-                  subtitle: 'Sound, notifications, app preferences',
-                  onTap: _openSettings,
-                ),
-
-                const SizedBox(height: 10),
-
-                // NOTIFICATIONS
-                _buildMenuItem(
-                  icon: Icons.notifications_active_rounded,
-                  iconBackground: const Color(0xFFDFF5EA),
-                  title: 'Notifications',
-                  subtitle: 'Alerts, reminders, push settings',
-                  onTap: () {},
-                ),
-
-                const SizedBox(height: 10),
-
-                // HELP & SUPPORT
-                _buildMenuItem(
-                  icon: Icons.headset_mic_rounded,
-                  iconBackground: const Color(0xFFDFF5EA),
-                  title: 'Help & Support',
-                  subtitle: 'FAQs, contact us, feedback',
-                  onTap: () {},
-                ),
-
-                const SizedBox(height: 10),
-
-                // USER FEEDBACK
-                _buildMenuItem(
-                  icon: Icons.rate_review_rounded,
-                  iconBackground: const Color(0xFFEAE7FF),
-                  title: 'User Feedback',
-                  subtitle: 'Share your thoughts and suggestions',
-                  onTap: () {},
-                ),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -398,6 +473,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required Color backgroundColor,
     required String value,
     required String label,
+    required Color textColor,
+    required Color mutedColor,
   }) {
     return Container(
       height: 125,
@@ -406,6 +483,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         color: backgroundColor,
         borderRadius: BorderRadius.circular(12),
       ),
+
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -427,8 +505,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
           Text(
             value,
-            style: const TextStyle(
-              color: ProfileScreen.textColor,
+            style: TextStyle(
+              color: textColor,
               fontSize: 20,
               fontFamily: 'Inter',
               fontWeight: FontWeight.w700,
@@ -438,8 +516,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: ProfileScreen.mutedColor,
+            style: TextStyle(
+              color: mutedColor,
               fontSize: 9,
               fontFamily: 'Poppins',
               fontWeight: FontWeight.w500,
@@ -457,6 +535,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required String title,
     required String subtitle,
     required VoidCallback onTap,
+    required Color textColor,
+    required Color mutedColor,
+    required Color cardColor,
+    required Border? cardBorder,
   }) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -466,9 +548,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         height: 62,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.10),
+          color: cardColor,
           borderRadius: BorderRadius.circular(12),
+          border: cardBorder,
         ),
+
         child: Row(
           children: [
             Container(
@@ -480,7 +564,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               child: Icon(
                 icon,
-                color: ProfileScreen.mutedColor,
+                color: mutedColor,
                 size: 20,
               ),
             ),
@@ -494,8 +578,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
-                      color: ProfileScreen.textColor,
+                    style: TextStyle(
+                      color: textColor,
                       fontSize: 13,
                       fontFamily: 'Poppins',
                       fontWeight: FontWeight.w600,
@@ -504,8 +588,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                   Text(
                     subtitle,
-                    style: const TextStyle(
-                      color: ProfileScreen.mutedColor,
+                    style: TextStyle(
+                      color: mutedColor,
                       fontSize: 9,
                       fontFamily: 'Poppins',
                     ),
@@ -514,9 +598,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
 
-            const Icon(
+            Icon(
               Icons.chevron_right_rounded,
-              color: ProfileScreen.mutedColor,
+              color: mutedColor,
               size: 20,
             ),
           ],

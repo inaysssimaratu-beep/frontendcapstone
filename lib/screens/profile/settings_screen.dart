@@ -27,7 +27,7 @@ class SettingsScreen extends StatelessWidget {
 
         // GLASS COLORS
         final glassColor = isLight
-            ? Colors.white.withValues(alpha: 0.52)
+            ? Colors.white.withValues(alpha: 0.10)
             : const Color(0xFFB8C1CD).withValues(alpha: 0.12);
 
         final glassBorder = isLight
@@ -38,7 +38,7 @@ class SettingsScreen extends StatelessWidget {
         final backgroundColors = isLight
             ? const [
                 Color(0xFF0593C6),
-                Color(0xFFFCFFFF),
+                Color(0xFFDFF5FA),
               ]
             : const [
                 Color(0xFFF6F8FC),
@@ -245,7 +245,6 @@ class SettingsScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-
                   ],
                 ),
               ),
@@ -310,7 +309,7 @@ class SettingsScreen extends StatelessWidget {
             alpha: isLight ? 0.11 : 0.25,
           )
         : Colors.white.withValues(
-            alpha: isLight ? 0.42 : 0.055,
+            alpha: isLight ? 0.10 : 0.055,
           );
 
     final tileBorder = isSelected
@@ -395,7 +394,6 @@ class SettingsScreen extends StatelessWidget {
                         fontFamily: 'Poppins',
                       ),
                     ),
-
                   ],
                 ),
               ),
@@ -412,7 +410,6 @@ class SettingsScreen extends StatelessWidget {
 
                 size: 23,
               ),
-
             ],
           ),
         ),
