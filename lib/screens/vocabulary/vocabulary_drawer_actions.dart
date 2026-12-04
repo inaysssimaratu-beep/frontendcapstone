@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme_controller.dart';
 import '../../data/repositories/vocabulary_repository.dart';
 
 Future<void> toggleVocabularyInDrawer(
@@ -11,6 +12,11 @@ Future<void> toggleVocabularyInDrawer(
   await repository.initialize();
 
   if (!context.mounted) return;
+
+  final isLight =
+      AppThemeController.instance.themeMode == ThemeMode.light;
+
+  const blueColor = Color(0xFF5268D9);
 
   // Kata completed tidak boleh dihapus atau dimasukkan ulang.
   if (repository.isLockedVocabulary(vocabularyId)) {
@@ -39,22 +45,47 @@ Future<void> toggleVocabularyInDrawer(
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Buat laci hafalan'),
-          content: const Text(
+          backgroundColor:
+              isLight ? const Color(0xFFF6F8FC) : null,
+          title: Text(
+            'Buat laci hafalan',
+            style: TextStyle(
+              color: isLight ? const Color(0xFF202B45) : null,
+            ),
+          ),
+          content: Text(
             'Pilih target jumlah kata.',
+            style: TextStyle(
+              color: isLight ? const Color(0xFF64748B) : null,
+            ),
           ),
           actions: [
             TextButton(
+              style: isLight
+                  ? TextButton.styleFrom(
+                      foregroundColor: blueColor,
+                    )
+                  : null,
               onPressed: () =>
                   Navigator.pop(dialogContext, 10),
               child: const Text('10 kata'),
             ),
             TextButton(
+              style: isLight
+                  ? TextButton.styleFrom(
+                      foregroundColor: blueColor,
+                    )
+                  : null,
               onPressed: () =>
                   Navigator.pop(dialogContext, 20),
               child: const Text('20 kata'),
             ),
             TextButton(
+              style: isLight
+                  ? TextButton.styleFrom(
+                      foregroundColor: blueColor,
+                    )
+                  : null,
               onPressed: () =>
                   Navigator.pop(dialogContext, 30),
               child: const Text('30 kata'),

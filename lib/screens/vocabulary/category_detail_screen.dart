@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme_controller.dart';
 import '../../models/vocabulary_category.dart';
 import '../../models/vocabulary.dart';
 import '../../data/dummy/dummy_vocabularies.dart';
@@ -39,97 +39,137 @@ class _CategoryDetailScreenState
         .where((item) => item.categoryId == widget.category.id)
         .toList();
 
-    return Scaffold(
-      backgroundColor: const Color(0xFF252B38),
-      body: SafeArea(
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
+    final controller = AppThemeController.instance;
+
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, child) {
+        final isLight = controller.themeMode == ThemeMode.light;
+
+        // TEXT COLORS
+        final textColor = isLight
+            ? const Color(0xFF1A1A1A)
+            : CategoryDetailScreen.textColor;
+
+        final mutedColor = isLight
+            ? const Color(0xFF696969)
+            : CategoryDetailScreen.mutedColor;
+
+        // BACKGROUND
+        final backgroundColors = isLight
+            ? const [
+                Color(0xFF0593C6),
+                Color(0xFFFCFFFF),
+              ]
+            : const [
                 Color(0xFFF6F8FC),
                 Color(0xFF252B38),
-              ],
-            ),
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Column(
-            children: [
-              // HEADER
-              SizedBox(
-                height: 65,
-                child: Stack(
-                  children: [
-                    Positioned(
-                      left: 15,
-                      top: 20,
-                      child: GestureDetector(
-                        onTap: () => Navigator.pop(context),
-                        child: const Icon(
-                          Icons.arrow_back,
-                          color: CategoryDetailScreen.mutedColor,
-                          size: 23,
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      left: 48,
-                      top: 20,
-                      child: Text(
-                        widget.category.name,
-                        style: const TextStyle(
-                          color: CategoryDetailScreen.textColor,
-                          fontSize: 24,
-                          fontFamily: 'Poppins',
-                          fontWeight: FontWeight.w600,
-                          height: 1.25,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              ];
 
-              // VOCABULARY LIST
-              Expanded(
-                child: vocabularies.isEmpty
-                    ? const Center(
-                        child: Text(
-                          'Belum ada kosakata di kategori ini.',
-                          style: TextStyle(
-                            color: CategoryDetailScreen.textColor,
-                            fontFamily: 'Poppins',
-                            fontSize: 12,
+        // GLASS CARD
+        final cardColor = isLight
+            ? const Color(0x66B8C1CD)
+            : Colors.white.withValues(alpha: 0.10);
+
+        final borderColor = isLight
+            ? Colors.white.withValues(alpha: 0.70)
+            : CategoryDetailScreen.borderColor;
+
+        return Scaffold(
+          backgroundColor: backgroundColors.last,
+          body: SafeArea(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: backgroundColors,
+                ),
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Column(
+                children: [
+                  // HEADER
+                  SizedBox(
+                    height: 65,
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          left: 15,
+                          top: 20,
+                          child: GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: Icon(
+                              Icons.arrow_back,
+                              color: mutedColor,
+                              size: 23,
+                            ),
                           ),
                         ),
-                      )
-                    : ListView.builder(
-                        padding: const EdgeInsets.fromLTRB(
-                          19.5,
-                          11,
-                          19.5,
-                          20,
-                        ),
-                        itemCount: vocabularies.length,
-                        itemBuilder: (context, index) {
-                          final vocabulary = vocabularies[index];
 
-                          return Padding(
-                            padding: const EdgeInsets.only(
-                              bottom: 8.5,
+                        Positioned(
+                          left: 48,
+                          top: 20,
+                          child: Text(
+                            widget.category.name,
+                            style: TextStyle(
+                              color: textColor,
+                              fontSize: 24,
+                              fontFamily: 'Poppins',
+                              fontWeight: FontWeight.w600,
+                              height: 1.25,
                             ),
-                            child: VocabularyDetailCard(
-                              vocabulary: vocabulary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // VOCABULARY LIST
+                  Expanded(
+                    child: vocabularies.isEmpty
+                        ? Center(
+                            child: Text(
+                              'Belum ada kosakata di kategori ini.',
+                              style: TextStyle(
+                                color: textColor,
+                                fontFamily: 'Poppins',
+                                fontSize: 12,
+                              ),
                             ),
-                          );
-                        },
-                      ),
+                          )
+                        : ListView.builder(
+                            padding: const EdgeInsets.fromLTRB(
+                              19.5,
+                              11,
+                              19.5,
+                              20,
+                            ),
+                            itemCount: vocabularies.length,
+                            itemBuilder: (context, index) {
+                              final vocabulary = vocabularies[index];
+
+                              return Padding(
+                                padding: const EdgeInsets.only(
+                                  bottom: 8.5,
+                                ),
+                                child: VocabularyDetailCard(
+                                  vocabulary: vocabulary,
+                                  textColor: textColor,
+                                  mutedColor: mutedColor,
+                                  cardColor: cardColor,
+                                  borderColor: borderColor,
+                                ),
+                              );
+                            },
+                          ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
@@ -137,9 +177,18 @@ class _CategoryDetailScreenState
 class VocabularyDetailCard extends StatelessWidget {
   final Vocabulary vocabulary;
 
+  final Color textColor;
+  final Color mutedColor;
+  final Color cardColor;
+  final Color borderColor;
+
   const VocabularyDetailCard({
     super.key,
     required this.vocabulary,
+    required this.textColor,
+    required this.mutedColor,
+    required this.cardColor,
+    required this.borderColor,
   });
 
   @override
@@ -149,9 +198,9 @@ class VocabularyDetailCard extends StatelessWidget {
       height: 63,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.10),
+        color: cardColor,
         border: Border.all(
-          color: const Color(0xFFD9E0EF),
+          color: borderColor,
           width: 0.8,
         ),
         borderRadius: BorderRadius.circular(7),
@@ -171,8 +220,8 @@ class VocabularyDetailCard extends StatelessWidget {
             top: 7,
             child: Text(
               vocabulary.word,
-              style: const TextStyle(
-                color: Color(0xFF202B45),
+              style: TextStyle(
+                color: textColor,
                 fontSize: 12,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w700,
@@ -187,8 +236,8 @@ class VocabularyDetailCard extends StatelessWidget {
             top: 24,
             child: Text(
               vocabulary.pronunciation,
-              style: const TextStyle(
-                color: Color(0xFF64748B),
+              style: TextStyle(
+                color: mutedColor,
                 fontSize: 7,
                 fontFamily: 'Inter',
                 fontWeight: FontWeight.w400,
@@ -203,8 +252,8 @@ class VocabularyDetailCard extends StatelessWidget {
             top: 35,
             child: Text(
               '[${vocabulary.partOfSpeech}]',
-              style: const TextStyle(
-                color: Color(0xFF64748B),
+              style: TextStyle(
+                color: mutedColor,
                 fontSize: 7,
                 fontFamily: 'Inter',
                 fontWeight: FontWeight.w400,
@@ -218,8 +267,8 @@ class VocabularyDetailCard extends StatelessWidget {
             top: 46,
             child: Text(
               vocabulary.translation,
-              style: const TextStyle(
-                color: Color(0xFF202B45),
+              style: TextStyle(
+                color: textColor,
                 fontSize: 10,
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w500,
